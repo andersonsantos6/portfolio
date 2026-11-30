@@ -6,7 +6,7 @@
   <title>Anderson Santos — Engenheiro de Software | Full Stack & Mobile</title>
   
   <!-- SEO & Metatags -->
-  <meta name="description" content="Portfólio profissional de Anderson Santos. Engenheiro de Software especializado em desenvolvimento Mobile com Flutter, plataformas Web modernas com Next.js, TypeScript e arquitetura em nuvem.">
+  <meta name="description" content="Portfólio profissional de Anderson Santos. Engenheiro de Software com mais de 5 anos de experiência, especializado em desenvolvimento Mobile com Flutter, plataformas Web modernas com Next.js, TypeScript e arquitetura em nuvem.">
   <meta name="author" content="Anderson Santos">
   <meta name="keywords" content="Anderson Santos, Software Engineer, Flutter, Dart, Next.js, React, TypeScript, Python, Firebase, Full Stack, Mobile Developer, Engenheiro de Software">
   
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andersonsantos6.github.io/portfolio/">
   <meta property="og:title" content="Anderson Santos — Engenheiro de Software | Full Stack & Mobile">
-  <meta property="og:description" content="Construindo soluções móveis e plataformas web de alto desempenho e escalabilidade. Conheça meus projetos e trajetória técnica.">
+  <meta property="og:description" content="Engenheiro de Software com mais de 5 anos de experiência na criação de soluções móveis e plataformas web de alta performance.">
   <meta property="og:image" content="assets/profile-photo.jpg">
   
   <!-- Favicon -->
@@ -37,29 +37,16 @@
           },
           colors: {
             brand: {
-              dark: '#080c14',
-              card: '#0f172a',
-              cardBorder: '#1e293b',
+              primary: '#2563eb',
+              primaryHover: '#1d4ed8',
+              slateBg: '#f8fafc',
+              slateCard: '#ffffff',
+              slateBorder: '#e2e8f0',
               accent: '#3b82f6',
-              accentHover: '#2563eb',
-              secondary: '#6366f1',
-              emerald: '#10b981',
-              muted: '#94a3b8',
-              surface: '#131e33',
-            }
-          },
-          animation: {
-            'gradient-x': 'gradient-x 6s ease infinite',
-            'float': 'float 5s ease-in-out infinite',
-          },
-          keyframes: {
-            'gradient-x': {
-              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
-              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
-            },
-            'float': {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-8px)' },
+              secondary: '#4f46e5',
+              emerald: '#059669',
+              dark: '#0f172a',
+              muted: '#64748b',
             }
           }
         }
@@ -71,14 +58,12 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* Estilos globais e refinamentos de design */
+    /* Estilos globais para o tema White Minimalista */
     body {
-      background-color: #080c14;
-      color: #f1f5f9;
+      background-color: #ffffff;
+      color: #0f172a;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
-      selection-background-color: #3b82f6;
-      selection-color: #ffffff;
     }
     
     ::selection {
@@ -86,49 +71,37 @@
       color: #ffffff;
     }
 
-    /* Scrollbar personalizada */
+    /* Scrollbar personalizada minimalista */
     ::-webkit-scrollbar {
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #080c14;
+      background: #f8fafc;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e293b;
+      background: #cbd5e1;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
+      background: #94a3b8;
     }
 
-    .glass-nav {
-      background: rgba(8, 12, 20, 0.85);
+    .light-nav {
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
     }
 
-    .glass-card {
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .light-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .glass-card:hover {
-      border-color: rgba(59, 130, 246, 0.4);
+    .light-card:hover {
+      border-color: #93c5fd;
       transform: translateY(-4px);
-      box-shadow: 0 16px 36px -12px rgba(2, 6, 23, 0.7), 0 0 20px -4px rgba(59, 130, 246, 0.15);
-    }
-
-    .glow-bg {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      filter: blur(120px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.15;
+      box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
     }
 
     .timeline-dot::before {
@@ -139,74 +112,76 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #3b82f6;
-      border: 3px solid #080c14;
-      box-shadow: 0 0 12px #3b82f6;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #93c5fd;
+    }
+
+    .subtle-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(226, 232, 240, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
     }
   </style>
 </head>
-<body class="relative min-h-screen">
-
-  <!-- Elementos de iluminação ambiente no fundo -->
-  <div class="glow-bg bg-blue-600 top-0 left-1/4 -translate-x-1/2"></div>
-  <div class="glow-bg bg-indigo-600 top-96 right-0"></div>
-  <div class="glow-bg bg-emerald-600 bottom-96 left-10"></div>
+<body class="relative min-h-screen bg-white text-slate-900 subtle-grid">
 
   <!-- HEADER / NAVBAR -->
-  <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+  <header class="fixed top-0 left-0 w-full z-50 light-nav transition-all duration-300">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
           A
         </div>
         <div class="flex flex-col">
-          <span class="font-bold text-lg tracking-tight text-white group-hover:text-blue-400 transition-colors">Anderson Santos</span>
-          <span class="text-xs text-brand-muted tracking-wide uppercase">Software Engineer</span>
+          <span class="font-bold text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">Anderson Santos</span>
+          <span class="text-xs text-slate-500 tracking-wide uppercase font-semibold">Software Engineer</span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
-        <a href="#experiencia" class="hover:text-white transition-colors">Experiência</a>
-        <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
-        <a href="#skills" class="hover:text-white transition-colors">Habilidades</a>
-        <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#sobre" class="hover:text-blue-600 transition-colors">Sobre</a>
+        <a href="#experiencia" class="hover:text-blue-600 transition-colors">Experiência</a>
+        <a href="#projetos" class="hover:text-blue-600 transition-colors">Projetos</a>
+        <a href="#skills" class="hover:text-blue-600 transition-colors">Habilidades</a>
+        <a href="#contato" class="hover:text-blue-600 transition-colors">Contato</a>
       </nav>
 
       <!-- Desktop CTA -->
       <div class="hidden md:flex items-center gap-4">
         <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/10 transition-all flex items-center gap-2 hover:shadow-lg hover:shadow-blue-500/10">
-          <i data-lucide="send" class="w-4 h-4 text-blue-400"></i>
+           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200 transition-all flex items-center gap-2">
+          <i data-lucide="send" class="w-4 h-4 text-blue-600"></i>
           <span>Telegram</span>
         </a>
         <a href="#contato" 
-           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2">
+           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 transition-all flex items-center gap-2">
           <span>Conversar</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors" aria-label="Abrir Menu">
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Abrir Menu">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#0c1220]/95 backdrop-blur-xl px-6 py-6 space-y-4">
-      <a href="#sobre" class="block text-slate-300 hover:text-white py-1">Sobre</a>
-      <a href="#experiencia" class="block text-slate-300 hover:text-white py-1">Experiência</a>
-      <a href="#projetos" class="block text-slate-300 hover:text-white py-1">Projetos</a>
-      <a href="#skills" class="block text-slate-300 hover:text-white py-1">Habilidades</a>
-      <a href="#contato" class="block text-slate-300 hover:text-white py-1">Contato</a>
-      <div class="pt-4 border-t border-slate-800/80 flex flex-col gap-3">
-        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 rounded-xl bg-white/10 text-white font-medium flex items-center justify-center gap-2">
-          <i data-lucide="send" class="w-4 h-4 text-blue-400"></i> Telegram
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white/98 backdrop-blur-xl px-6 py-6 space-y-4 shadow-xl">
+      <a href="#sobre" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Sobre</a>
+      <a href="#experiencia" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Experiência</a>
+      <a href="#projetos" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Projetos</a>
+      <a href="#skills" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Habilidades</a>
+      <a href="#contato" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Contato</a>
+      <div class="pt-4 border-t border-slate-200 flex flex-col gap-3">
+        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4 text-blue-600"></i> Telegram
         </a>
-        <a href="#contato" class="w-full text-center py-2.5 rounded-xl bg-blue-600 text-white font-medium shadow-md">
+        <a href="#contato" class="w-full text-center py-2.5 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
           Conversar Comigo
         </a>
       </div>
@@ -215,67 +190,67 @@
 
   <main class="relative z-10 pt-28">
 
-    <!-- HERO SECTION (Estilo Minimalista Dribbble) -->
-    <section id="sobre" class="max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32">
+    <!-- HERO SECTION (Estilo Minimalista Dribbble - White Edition) -->
+    <section id="sobre" class="max-w-6xl mx-auto px-6 pt-12 pb-20 md:pt-20 md:pb-28">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         
         <!-- Coluna de Texto Principal -->
         <div class="lg:col-span-7 space-y-6">
           
           <!-- Badge de Posicionamento Profissional -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs font-semibold text-slate-300 tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-xs font-semibold text-blue-700 tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
             <span>Engenheiro de Software • Full Stack &amp; Mobile</span>
           </div>
 
           <!-- Headline Principal -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-            Construindo produtos digitais de alta performance, <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-sky-400 bg-clip-text text-transparent">do mobile à nuvem.</span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+            Construindo produtos digitais de alta performance, <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 bg-clip-text text-transparent">do mobile à nuvem.</span>
           </h1>
 
-          <!-- Descrição Estratégica -->
-          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl font-normal">
-            Sou desenvolvedor com sólida atuação na criação de aplicações móveis completas com <strong class="text-slate-200">Flutter</strong> e plataformas web escaláveis com <strong class="text-slate-200">Next.js, TypeScript e Python</strong>. Foco em arquitetura limpa, interfaces refinadas e entrega de alto valor para produtos digitais.
+          <!-- Descrição Estratégica com 5 anos de experiência -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+            Com mais de <strong class="text-slate-900 font-semibold">5 anos de experiência</strong> sólida na área de tecnologia, atuo no desenvolvimento de ponta a ponta de aplicações móveis com <strong class="text-slate-900 font-semibold">Flutter</strong> e plataformas web modernas com <strong class="text-slate-900 font-semibold">Next.js, TypeScript e Python</strong>. Foco contínuo em arquitetura limpa, alta performance e experiência refinada para o usuário.
           </p>
 
           <!-- Ações & CTAs -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projetos" class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2.5 hover:gap-3.5">
+            <a href="#projetos" class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2.5 hover:gap-3.5">
               <span>Ver Projetos</span>
               <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
-            <a href="#contato" class="px-7 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 font-semibold border border-slate-700 transition-all flex items-center gap-2">
-              <i data-lucide="mail" class="w-4 h-4 text-blue-400"></i>
+            <a href="#contato" class="px-7 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold border border-slate-200 transition-all flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-blue-600"></i>
               <span>Entrar em Contato</span>
             </a>
           </div>
 
           <!-- Redes Sociais & Presença Digital -->
-          <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-4">
-            <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Redes &amp; Links:</span>
+          <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-3.5">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-bold">Redes &amp; Links:</span>
             
             <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-white transition-all" title="GitHub">
+               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 hover:bg-white text-slate-600 hover:text-slate-900 transition-all shadow-sm" title="GitHub">
               <i data-lucide="github" class="w-4 h-4"></i>
             </a>
 
             <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-800 text-slate-400 hover:text-blue-400 transition-all" title="LinkedIn">
+               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-white text-slate-600 hover:text-blue-600 transition-all shadow-sm" title="LinkedIn">
               <i data-lucide="linkedin" class="w-4 h-4"></i>
             </a>
 
             <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-pink-500/50 hover:bg-slate-800 text-slate-400 hover:text-pink-400 transition-all" title="Instagram">
+               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-400 hover:bg-white text-slate-600 hover:text-pink-600 transition-all shadow-sm" title="Instagram">
               <i data-lucide="instagram" class="w-4 h-4"></i>
             </a>
 
             <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:bg-slate-800 text-slate-400 hover:text-sky-400 transition-all" title="Telegram">
+               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 hover:bg-white text-slate-600 hover:text-sky-600 transition-all shadow-sm" title="Telegram">
               <i data-lucide="send" class="w-4 h-4"></i>
             </a>
 
             <a href="https://linktr.ee/AndersonSantos6" target="_blank" rel="noopener noreferrer" 
-               class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-800 text-xs font-semibold text-slate-300 hover:text-emerald-400 transition-all flex items-center gap-1.5" title="Linktree">
+               class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white text-xs font-semibold text-slate-700 hover:text-emerald-600 transition-all shadow-sm flex items-center gap-1.5" title="Linktree">
               <i data-lucide="link" class="w-3.5 h-3.5"></i>
               <span>Linktree</span>
             </a>
@@ -283,28 +258,28 @@
 
         </div>
 
-        <!-- Coluna Visual / Avatar & Destaques de Impacto -->
+        <!-- Coluna Visual / Avatar Oficial do Linktree -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="relative w-full max-w-sm">
             
-            <!-- Glow decorativo atrás do avatar -->
-            <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/30 to-indigo-600/30 rounded-3xl blur-2xl transform -rotate-3 scale-95"></div>
+            <!-- Sombra suave de fundo -->
+            <div class="absolute inset-0 bg-blue-100 rounded-3xl blur-2xl transform rotate-2 scale-95 opacity-70"></div>
 
-            <!-- Card do Avatar -->
-            <div class="relative rounded-3xl p-3 bg-slate-900/90 border border-slate-800 shadow-2xl backdrop-blur-sm overflow-hidden">
-              <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-800">
-                <img src="assets/profile-photo.jpg" alt="Anderson Santos" class="w-full h-full object-cover object-center filter saturate-105 hover:scale-105 transition-transform duration-500">
+            <!-- Card do Avatar Oficial -->
+            <div class="relative rounded-3xl p-3 bg-white border border-slate-200 shadow-xl overflow-hidden">
+              <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100">
+                <img src="assets/profile-photo.jpg" alt="Anderson Santos" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
                 
-                <div class="absolute inset-0 bg-gradient-to-t from-[#080c14] via-transparent to-transparent opacity-80"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
                 
                 <!-- Info flutuante sobre a foto -->
-                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-slate-900/80 border border-white/10 backdrop-blur-md">
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md shadow-lg">
                   <div class="flex items-center justify-between">
                     <div>
-                      <h3 class="text-white font-bold text-sm">Anderson Santos</h3>
-                      <p class="text-xs text-blue-400 font-medium">Full Stack &amp; Mobile Engineer</p>
+                      <h3 class="text-slate-900 font-bold text-sm">Anderson Santos</h3>
+                      <p class="text-xs text-blue-600 font-semibold">Engenheiro de Software</p>
                     </div>
-                    <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60">
                       <i data-lucide="code-2" class="w-4 h-4"></i>
                     </div>
                   </div>
@@ -312,14 +287,14 @@
               </div>
             </div>
 
-            <!-- Badge flutuante 1: Ecossistema -->
-            <div class="absolute -bottom-6 -left-6 bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-2xl shadow-xl backdrop-blur-md hidden sm:flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                <i data-lucide="layers" class="w-5 h-5"></i>
+            <!-- Badge flutuante: 5 Anos de Experiência -->
+            <div class="absolute -bottom-6 -left-6 bg-white border border-slate-200 p-3.5 rounded-2xl shadow-xl hidden sm:flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60">
+                <i data-lucide="award" class="w-5 h-5"></i>
               </div>
               <div>
-                <p class="text-xs text-slate-400 font-medium">Aplicações</p>
-                <p class="text-sm font-bold text-white">Mobile + Web + Cloud</p>
+                <p class="text-xs text-slate-500 font-medium">Experiência</p>
+                <p class="text-sm font-bold text-slate-900">5+ Anos no Mercado</p>
               </div>
             </div>
 
@@ -329,158 +304,158 @@
       </div>
 
       <!-- Quick Metrics Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 pt-12 border-t border-slate-800/80">
-        <div class="p-5 rounded-2xl bg-slate-900/50 border border-slate-800/80">
-          <div class="text-3xl font-extrabold text-white tracking-tight">3+</div>
-          <div class="text-xs text-slate-400 font-medium mt-1">Anos Construindo Software</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 pt-12 border-t border-slate-200">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="text-3xl font-extrabold text-blue-600 tracking-tight">5+</div>
+          <div class="text-xs text-slate-600 font-semibold mt-1">Anos de Experiência</div>
         </div>
-        <div class="p-5 rounded-2xl bg-slate-900/50 border border-slate-800/80">
-          <div class="text-3xl font-extrabold text-blue-400 tracking-tight">20+</div>
-          <div class="text-xs text-slate-400 font-medium mt-1">Repositórios &amp; Projetos</div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="text-3xl font-extrabold text-slate-900 tracking-tight">20+</div>
+          <div class="text-xs text-slate-600 font-semibold mt-1">Repositórios &amp; Projetos</div>
         </div>
-        <div class="p-5 rounded-2xl bg-slate-900/50 border border-slate-800/80">
-          <div class="text-3xl font-extrabold text-indigo-400 tracking-tight">100%</div>
-          <div class="text-xs text-slate-400 font-medium mt-1">Foco em Performance &amp; UX</div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="text-3xl font-extrabold text-indigo-600 tracking-tight">100%</div>
+          <div class="text-xs text-slate-600 font-semibold mt-1">Performance &amp; Clean Code</div>
         </div>
-        <div class="p-5 rounded-2xl bg-slate-900/50 border border-slate-800/80">
-          <div class="text-3xl font-extrabold text-emerald-400 tracking-tight">End-to-End</div>
-          <div class="text-xs text-slate-400 font-medium mt-1">Do Design ao Deploy em Nuvem</div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="text-3xl font-extrabold text-emerald-600 tracking-tight">End-to-End</div>
+          <div class="text-xs text-slate-600 font-semibold mt-1">Do Mobile à Infra em Nuvem</div>
         </div>
       </div>
     </section>
 
     <!-- WORK EXPERIENCE / TRAJETÓRIA PROFISSIONAL -->
-    <section id="experiencia" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/60">
+    <section id="experiencia" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
       <div class="space-y-4 mb-16">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-400 font-bold">
+        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
           <i data-lucide="briefcase" class="w-4 h-4"></i>
           <span>Trajetória Técnica</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Experiência Profissional
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Experiência Profissional (5+ Anos)
         </h2>
-        <p class="text-slate-400 text-base max-w-2xl">
-          Histórico de atuação focado no desenvolvimento de plataformas digitais, aplicações mobile com Flutter e arquitetura de software escalável.
+        <p class="text-slate-600 text-base max-w-2xl">
+          Histórico consistente na concepção e entrega de produtos digitais, aplicações mobile em Flutter e plataformas web escaláveis.
         </p>
       </div>
 
       <!-- Timeline Container -->
-      <div class="relative pl-8 md:pl-10 space-y-12 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-800">
+      <div class="relative pl-8 md:pl-10 space-y-12 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200">
         
         <!-- Experiência 1 -->
         <div class="relative timeline-dot group">
-          <div class="glass-card p-6 md:p-8 rounded-2xl">
+          <div class="light-card p-6 md:p-8 rounded-2xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                   Engenheiro de Software Full Stack &amp; Mobile
                 </h3>
-                <p class="text-sm font-semibold text-blue-400">Consultoria Técnica &amp; Projetos Especializados</p>
+                <p class="text-sm font-semibold text-blue-600">Consultoria Técnica &amp; Projetos Especializados</p>
               </div>
-              <span class="inline-block px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-300 w-fit">
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 w-fit">
                 2022 — Presente
               </span>
             </div>
 
-            <p class="text-sm sm:text-base text-slate-300 mb-5 leading-relaxed">
-              Atuação como desenvolvedor e arquiteto de software na criação de sistemas complexos de ponta a ponta. Responsável pela concepção técnica, engenharia de APIs e entrega de aplicações móveis (iOS/Android) e plataformas web escaláveis.
+            <p class="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">
+              Atuação como engenheiro de software e arquiteto técnico no desenvolvimento de sistemas complexos de ponta a ponta. Responsável pela concepção técnica, engenharia de APIs e entrega de aplicações móveis (iOS/Android) e plataformas web escaláveis.
             </p>
 
-            <ul class="space-y-2.5 text-sm text-slate-400 mb-6">
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                <span>Desenvolvimento de plataforma multi-tenant de notícias e geração automatizada de vídeos curtos com IA (<strong class="text-slate-200">Next.js 15, Remotion AI, Prisma, Turso, Cloudflare R2</strong>).</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                <span>Desenvolvimento de plataforma multi-tenant de notícias e geração automatizada de vídeos curtos com IA (<strong class="text-slate-900">Next.js 15, Remotion AI, Prisma, Turso, Cloudflare R2</strong>).</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                <span>Criação do aplicativo de streaming de áudio <strong class="text-slate-200">RadioVerse</strong> em Flutter, garantindo áudio em segundo plano com baixa latência e integração Firebase.</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                <span>Criação do aplicativo de streaming de áudio <strong class="text-slate-900">RadioVerse</strong> em Flutter, garantindo áudio em segundo plano com baixa latência e integração Firebase.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                <span>Modelagem de banco de dados relacional e não-relacional, implementação de pipelines de automação e integração de gateways de pagamento (Stripe).</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                <span>Modelagem de banco de dados relacional e não-relacional, automações de build e integração de gateways de pagamento (Stripe).</span>
               </li>
             </ul>
 
             <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Flutter</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Dart</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Next.js</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">TypeScript</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Prisma</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Cloudflare R2</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Firebase</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Flutter</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Dart</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Next.js</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Prisma</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Cloudflare R2</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Firebase</span>
             </div>
           </div>
         </div>
 
         <!-- Experiência 2 -->
         <div class="relative timeline-dot group">
-          <div class="glass-card p-6 md:p-8 rounded-2xl">
+          <div class="light-card p-6 md:p-8 rounded-2xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                   Desenvolvedor Mobile &amp; Frontend B2B
                 </h3>
-                <p class="text-sm font-semibold text-indigo-400">Aplicações Corporativas &amp; Setor Imobiliário</p>
+                <p class="text-sm font-semibold text-indigo-600">Aplicações Corporativas &amp; Setor Imobiliário</p>
               </div>
-              <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-400 w-fit">
-                2022 — 2024
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 w-fit">
+                2021 — 2023
               </span>
             </div>
 
-            <p class="text-sm sm:text-base text-slate-300 mb-5 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">
               Construção de aplicações corporativas voltadas para otimização de equipes externas, gerenciamento de dados comerciais e catálogo interativo para clientes finais.
             </p>
 
-            <ul class="space-y-2.5 text-sm text-slate-400 mb-6">
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                <span>Desenvolvimento do aplicativo móvel de <strong class="text-slate-200">Trade Marketing</strong> para auditoria de pontos de venda, relatórios com sincronização offline e métricas de gôndola.</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                <span>Desenvolvimento do aplicativo móvel de <strong class="text-slate-900">Trade Marketing</strong> para auditoria de pontos de venda, relatórios com sincronização offline e métricas de gôndola.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                <span>Criação da aplicação <strong class="text-slate-200">Cazaki Imóveis</strong>, integrando busca imobiliária, geolocalização e navegação fluida com gerenciamento de estado moderno em Flutter.</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                <span>Criação da aplicação <strong class="text-slate-900">Cazaki Imóveis</strong>, integrando busca imobiliária, geolocalização e navegação fluida com gerenciamento de estado moderno em Flutter.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
                 <span>Desenvolvimento de sistemas de automação interna e controle de vendas utilizando Python e bancos SQL.</span>
               </li>
             </ul>
 
             <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Flutter Mobile</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">State Management (BLoC/Provider)</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Python</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">MySQL</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">REST APIs</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Flutter Mobile</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">BLoC / Provider</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">MySQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">REST APIs</span>
             </div>
           </div>
         </div>
 
         <!-- Experiência 3 -->
         <div class="relative timeline-dot group">
-          <div class="glass-card p-6 md:p-8 rounded-2xl">
+          <div class="light-card p-6 md:p-8 rounded-2xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                   Desenvolvedor Web &amp; Streaming de Mídia
                 </h3>
-                <p class="text-sm font-semibold text-slate-400">Projetos Web &amp; Integração de Áudio</p>
+                <p class="text-sm font-semibold text-slate-500">Início de Trajetória &amp; Projetos Web</p>
               </div>
-              <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-400 w-fit">
-                2021 — 2022
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 w-fit">
+                2019 — 2021
               </span>
             </div>
 
-            <p class="text-sm sm:text-base text-slate-300 mb-5 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">
               Criação e manutenção de plataformas web interativas focadas em transmissão de áudio online ao vivo, interface responsiva adaptável a navegadores mobile e desktop, e integração de APIs de metadados.
             </p>
 
             <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">JavaScript</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">HTML5 / CSS3</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Audio API</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Git / GitHub</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">HTML5 / CSS3</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Audio API</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Git / GitHub</span>
             </div>
           </div>
         </div>
@@ -489,26 +464,26 @@
     </section>
 
     <!-- SELECTED PROJECTS / PROJETOS EM DESTAQUE (Estilo Dribbble) -->
-    <section id="projetos" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/60">
+    <section id="projetos" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-400 font-bold">
+          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
             <i data-lucide="folder-git-2" class="w-4 h-4"></i>
             <span>Portfólio de Engenharia</span>
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Projetos em Destaque
           </h2>
-          <p class="text-slate-400 text-base max-w-xl">
-            Uma seleção de aplicações móveis, plataformas SaaS e soluções em produção que refletem a profundidade da minha experiência técnica.
+          <p class="text-slate-600 text-base max-w-xl">
+            Aplicações móveis, plataformas SaaS e soluções em produção que demonstram profundidade técnica e design refinado.
           </p>
         </div>
 
         <!-- Filter tabs -->
         <div class="flex flex-wrap gap-2" id="project-filters">
-          <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white transition-all" data-filter="all">Todos</button>
-          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-all" data-filter="mobile">Mobile (Flutter)</button>
-          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-all" data-filter="fullstack">Full Stack &amp; SaaS</button>
+          <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition-all shadow-sm" data-filter="all">Todos</button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-filter="mobile">Mobile (Flutter)</button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-filter="fullstack">Full Stack &amp; SaaS</button>
         </div>
       </div>
 
@@ -516,229 +491,229 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
 
         <!-- Projeto 1: News App & AI Video SaaS -->
-        <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="fullstack">
-          <div class="relative aspect-video bg-slate-900 border-b border-slate-800/80 overflow-hidden group">
+        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="fullstack">
+          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
             <img src="assets/projects/news_app_v2.svg" alt="News App v2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-xs font-bold text-white shadow-md">
+              <span class="px-3 py-1 rounded-full bg-blue-600 text-xs font-bold text-white shadow-md">
                 Full Stack &amp; AI
               </span>
             </div>
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between">
+          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
             <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
+              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                 News App &amp; AI Video SaaS
               </h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Plataforma multi-tenant de notícias para portais de comunicação com automação editorial, geração assistida de vídeos curtos em Remotion AI, armazenamento em Cloudflare R2 e assinaturas Stripe.
               </p>
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Next.js 15</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">TypeScript</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Prisma</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Turso / SQLite</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Remotion AI</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Next.js 15</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">TypeScript</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Prisma</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Turso / SQLite</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Remotion AI</span>
               </div>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a href="https://github.com/andersonsantos6/news_app_v2" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+                 class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 <span>Ver Código no GitHub</span>
               </a>
-              <span class="text-xs text-slate-500 font-medium">SaaS em Produção</span>
+              <span class="text-xs text-slate-400 font-semibold">SaaS em Produção</span>
             </div>
           </div>
         </div>
 
         <!-- Projeto 2: RadioVerse -->
-        <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="mobile">
-          <div class="relative aspect-video bg-slate-900 border-b border-slate-800/80 overflow-hidden group">
+        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
+          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
             <img src="assets/projects/radioverse.svg" alt="RadioVerse Streaming" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-purple-600/90 backdrop-blur-md text-xs font-bold text-white shadow-md">
+              <span class="px-3 py-1 rounded-full bg-purple-600 text-xs font-bold text-white shadow-md">
                 Mobile Flutter
               </span>
             </div>
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between">
+          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
             <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">
+              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
                 RadioVerse Streaming App
               </h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Aplicativo multiplataforma para streaming de áudio em tempo real com controle de reprodução em segundo plano, suporte a metadados dinâmicos e persistência com Firebase.
               </p>
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Dart</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Firebase</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Audio Service</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Cross-Platform</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Dart</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Firebase</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Audio Service</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Cross-Platform</span>
               </div>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-purple-400 hover:text-purple-300 transition-colors">
+                 class="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 hover:text-purple-700 transition-colors">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 <span>Ver Código no GitHub</span>
               </a>
-              <span class="text-xs text-slate-500 font-medium">iOS &amp; Android</span>
+              <span class="text-xs text-slate-400 font-semibold">iOS &amp; Android</span>
             </div>
           </div>
         </div>
 
         <!-- Projeto 3: Cazaki Real Estate -->
-        <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="mobile">
-          <div class="relative aspect-video bg-slate-900 border-b border-slate-800/80 overflow-hidden group">
+        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
+          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
             <img src="assets/projects/cazaki.svg" alt="Cazaki Imóveis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-xs font-bold text-white shadow-md">
+              <span class="px-3 py-1 rounded-full bg-emerald-600 text-xs font-bold text-white shadow-md">
                 Mobile &amp; Web
               </span>
             </div>
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between">
+          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
             <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
                 Cazaki Imóveis (App &amp; Portal)
               </h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Solução para busca, filtros inteligentes e catálogo interativo de imóveis. Desenvolvido com Flutter garantindo alta performance de renderização de listas e agendamento de visitas.
               </p>
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Dart</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Clean Architecture</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">REST API</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Dart</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Clean Architecture</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">REST API</span>
               </div>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                 class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 <span>Ver Perfil no GitHub</span>
               </a>
-              <span class="text-xs text-slate-500 font-medium">B2C Imobiliário</span>
+              <span class="text-xs text-slate-400 font-semibold">B2C Imobiliário</span>
             </div>
           </div>
         </div>
 
         <!-- Projeto 4: Trade Marketing App -->
-        <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="mobile">
-          <div class="relative aspect-video bg-slate-900 border-b border-slate-800/80 overflow-hidden group">
+        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
+          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
             <img src="assets/projects/trade_marketing.svg" alt="Trade Marketing App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-indigo-600/90 backdrop-blur-md text-xs font-bold text-white shadow-md">
+              <span class="px-3 py-1 rounded-full bg-indigo-600 text-xs font-bold text-white shadow-md">
                 Corporativo B2B
               </span>
             </div>
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between">
+          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
             <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                 Trade Marketing App
               </h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Aplicativo empresarial para acompanhamento de promotores de vendas, auditoria de gôndolas e registro de dados de campo com suporte à operação offline.
               </p>
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">State Management</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Offline-first</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Data Sync</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">State Management</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Offline-first</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Data Sync</span>
               </div>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a href="https://github.com/andersonsantos6/trade_marketing_app" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+                 class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 <span>Ver Código no GitHub</span>
               </a>
-              <span class="text-xs text-slate-500 font-medium">Operação Corporativa</span>
+              <span class="text-xs text-slate-400 font-semibold">Operação Corporativa</span>
             </div>
           </div>
         </div>
 
         <!-- Projeto 5: Nubank UI/UX Clone -->
-        <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="mobile">
-          <div class="relative aspect-video bg-slate-900 border-b border-slate-800/80 overflow-hidden group">
+        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
+          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
             <img src="assets/projects/nubank_clone.svg" alt="Nubank Clone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-purple-700/90 backdrop-blur-md text-xs font-bold text-white shadow-md">
+              <span class="px-3 py-1 rounded-full bg-purple-700 text-xs font-bold text-white shadow-md">
                 UI / UX Pixel-Perfect
               </span>
             </div>
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between">
+          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
             <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">
+              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
                 Nubank Interface Clone
               </h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Recriação de interface complexa de aplicativo fintech em Flutter, demonstrando domínio de microinterações, transições de tela e widgets customizados.
               </p>
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Custom Animations</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Design System</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Custom Animations</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Design System</span>
               </div>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a href="https://github.com/andersonsantos6/nubank-clone" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-purple-400 hover:text-purple-300 transition-colors">
+                 class="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 hover:text-purple-700 transition-colors">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 <span>Ver Código no GitHub</span>
               </a>
-              <span class="text-xs text-slate-500 font-medium">Showcase UI</span>
+              <span class="text-xs text-slate-400 font-semibold">Showcase UI</span>
             </div>
           </div>
         </div>
 
         <!-- Projeto 6: Sales System Python -->
-        <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="fullstack">
-          <div class="relative aspect-video bg-slate-900 border-b border-slate-800/80 overflow-hidden flex items-center justify-center p-8 group">
-            <div class="w-full h-full rounded-xl bg-gradient-to-tr from-slate-800 to-slate-900 border border-slate-700/60 p-6 flex flex-col justify-between">
+        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="fullstack">
+          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden flex items-center justify-center p-8 group">
+            <div class="w-full h-full rounded-xl bg-white border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Backend &amp; SQL</span>
-                <i data-lucide="database" class="w-5 h-5 text-sky-400"></i>
+                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Backend &amp; SQL</span>
+                <i data-lucide="database" class="w-5 h-5 text-sky-600"></i>
               </div>
               <div>
-                <p class="text-white font-bold text-lg">Sales &amp; Stock Engine</p>
-                <p class="text-xs text-slate-400">Controle analítico de vendas e inventário</p>
+                <p class="text-slate-900 font-bold text-lg">Sales &amp; Stock Engine</p>
+                <p class="text-xs text-slate-500">Controle analítico de vendas e inventário</p>
               </div>
-              <div class="w-full bg-slate-700/50 h-2 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                 <div class="bg-sky-500 h-full w-4/5 rounded-full"></div>
               </div>
             </div>
             <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-sky-600/90 backdrop-blur-md text-xs font-bold text-white shadow-md">
+              <span class="px-3 py-1 rounded-full bg-sky-600 text-xs font-bold text-white shadow-md">
                 Python &amp; SQL
               </span>
             </div>
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between">
+          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
             <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-white group-hover:text-sky-400 transition-colors">
+              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
                 Sales Management System
               </h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Sistema desenvolvido em Python para controle automatizado de vendas, fluxo de caixa, gestão de estoque e geração de relatórios de desempenho operacional.
               </p>
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Python</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">MySQL</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-medium text-slate-300">Data Processing</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Python</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">MySQL</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Data Processing</span>
               </div>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a href="https://github.com/andersonsantos6/sales-system-python" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors">
+                 class="inline-flex items-center gap-2 text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 <span>Ver Código no GitHub</span>
               </a>
-              <span class="text-xs text-slate-500 font-medium">Desktop &amp; Back</span>
+              <span class="text-xs text-slate-400 font-semibold">Desktop &amp; Back</span>
             </div>
           </div>
         </div>
@@ -747,16 +722,16 @@
     </section>
 
     <!-- SKILLS & TECH STACK -->
-    <section id="skills" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/60">
+    <section id="skills" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
       <div class="space-y-4 mb-16 text-center max-w-2xl mx-auto">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-400 font-bold">
+        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
           <i data-lucide="cpu" class="w-4 h-4"></i>
           <span>Domínio Técnico</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Habilidades &amp; Tecnologias
         </h2>
-        <p class="text-slate-400 text-base">
+        <p class="text-slate-600 text-base">
           Ferramentas e padrões de engenharia aplicados diariamente para conceber produtos robustos e escaláveis.
         </p>
       </div>
@@ -764,66 +739,66 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <!-- Categoria 1: Mobile -->
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center">
+        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
             <i data-lucide="smartphone" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-lg font-bold text-white">Mobile Engineering</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Desenvolvimento multiplataforma fluido com foco em UX e renderização 60fps.</p>
+          <h3 class="text-lg font-bold text-slate-900">Mobile Engineering</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Desenvolvimento multiplataforma fluido com foco em UX e renderização 60fps.</p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Flutter</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Dart</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Android (Kotlin)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">BLoC &amp; Provider</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Clean Architecture</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Flutter</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Dart</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Android (Kotlin)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">BLoC &amp; Provider</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Clean Architecture</span>
           </div>
         </div>
 
         <!-- Categoria 2: Frontend Web -->
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
+        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center">
             <i data-lucide="layout" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-lg font-bold text-white">Frontend Web</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Interfaces reativas, aplicações SSR/SSG e design systems modernos.</p>
+          <h3 class="text-lg font-bold text-slate-900">Frontend Web</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Interfaces reativas, aplicações SSR/SSG e design systems modernos.</p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">React</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Next.js 14/15</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">TypeScript</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Tailwind CSS</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">HTML5 Semântico</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">React</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Next.js 14/15</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">HTML5 Semântico</span>
           </div>
         </div>
 
         <!-- Categoria 3: Backend & APIs -->
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
             <i data-lucide="server" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-lg font-bold text-white">Backend &amp; APIs</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Serviços escaláveis, rotas autenticadas e regras de negócio sólidas.</p>
+          <h3 class="text-lg font-bold text-slate-900">Backend &amp; APIs</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Serviços escaláveis, rotas autenticadas e regras de negócio sólidas.</p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Node.js</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Python</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Prisma ORM</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">RESTful APIs</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Stripe Payments</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Node.js</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Prisma ORM</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">RESTful APIs</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Stripe Payments</span>
           </div>
         </div>
 
         <!-- Categoria 4: Cloud & Dados -->
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center">
+        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center">
             <i data-lucide="database" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-lg font-bold text-white">Cloud &amp; Banco de Dados</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Infraestrutura em nuvem, armazenamento de mídia e persistência relacional.</p>
+          <h3 class="text-lg font-bold text-slate-900">Cloud &amp; Banco de Dados</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Infraestrutura em nuvem, armazenamento de mídia e persistência relacional.</p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">PostgreSQL</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">MySQL</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Turso / SQLite</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Firebase Suite</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 font-medium">Cloudflare R2</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">MySQL</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Turso / SQLite</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Firebase Suite</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Cloudflare R2</span>
           </div>
         </div>
 
@@ -831,18 +806,18 @@
     </section>
 
     <!-- CONTACT / CONTATO DIRETO -->
-    <section id="contato" class="max-w-4xl mx-auto px-6 py-24 border-t border-slate-800/60 text-center">
+    <section id="contato" class="max-w-4xl mx-auto px-6 py-24 border-t border-slate-200 text-center">
       <div class="space-y-6">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-400 font-bold">
+        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
           <i data-lucide="message-square" class="w-4 h-4"></i>
           <span>Vamos Conversar</span>
         </div>
 
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
           Vamos construir algo extraordinário juntos?
         </h2>
 
-        <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
           Seja para o desenvolvimento de um aplicativo móvel em Flutter, criação de uma plataforma SaaS escalável ou consultoria em engenharia de software, estou à disposição.
         </p>
 
@@ -850,22 +825,22 @@
         <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
           
           <!-- Botão Copiar E-mail com feedback visual -->
-          <button id="copy-email-btn" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white font-semibold border border-slate-700 transition-all flex items-center gap-2.5 shadow-lg group">
-            <i data-lucide="copy" class="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform"></i>
+          <button id="copy-email-btn" class="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold border border-slate-200 transition-all flex items-center gap-2.5 shadow-sm group">
+            <i data-lucide="copy" class="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform"></i>
             <span id="copy-text">andersonrosantos6@gmail.com</span>
           </button>
 
           <!-- Telegram -->
           <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-             class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2">
+             class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2">
             <i data-lucide="send" class="w-4 h-4"></i>
             <span>Conversar no Telegram</span>
           </a>
 
           <!-- LinkedIn -->
           <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
-             class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold border border-white/10 transition-all flex items-center gap-2">
-            <i data-lucide="linkedin" class="w-4 h-4 text-blue-400"></i>
+             class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold border border-slate-300 transition-all flex items-center gap-2 shadow-sm">
+            <i data-lucide="linkedin" class="w-4 h-4 text-blue-600"></i>
             <span>Conectar no LinkedIn</span>
           </a>
 
@@ -874,23 +849,23 @@
         <!-- Todos os canais em ícones -->
         <div class="pt-10 flex items-center justify-center gap-4">
           <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 flex items-center justify-center text-slate-400 hover:text-white transition-all shadow-md" title="GitHub">
+             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all shadow-sm" title="GitHub">
             <i data-lucide="github" class="w-5 h-5"></i>
           </a>
           <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500 flex items-center justify-center text-slate-400 hover:text-blue-400 transition-all shadow-md" title="LinkedIn">
+             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-blue-600 transition-all shadow-sm" title="LinkedIn">
             <i data-lucide="linkedin" class="w-5 h-5"></i>
           </a>
           <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 hover:border-pink-500 flex items-center justify-center text-slate-400 hover:text-pink-400 transition-all shadow-md" title="Instagram">
+             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-pink-600 transition-all shadow-sm" title="Instagram">
             <i data-lucide="instagram" class="w-5 h-5"></i>
           </a>
           <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-500 flex items-center justify-center text-slate-400 hover:text-sky-400 transition-all shadow-md" title="Telegram">
+             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-sky-600 transition-all shadow-sm" title="Telegram">
             <i data-lucide="send" class="w-5 h-5"></i>
           </a>
           <a href="https://linktr.ee/AndersonSantos6" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500 flex items-center justify-center text-slate-400 hover:text-emerald-400 transition-all shadow-md" title="Linktree">
+             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-emerald-600 transition-all shadow-sm" title="Linktree">
             <i data-lucide="link" class="w-5 h-5"></i>
           </a>
         </div>
@@ -901,17 +876,17 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-slate-800/80 bg-[#060910] py-8 text-center text-xs text-slate-500">
+  <footer class="border-t border-slate-200 bg-slate-50 py-8 text-center text-xs text-slate-500">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
-        <span class="font-bold text-slate-300">Anderson Santos</span>
+        <span class="font-bold text-slate-700">Anderson Santos</span>
         <span>•</span>
         <span>Engenheiro de Software</span>
       </div>
       <div>
-        Projetado e desenvolvido com foco em ultra-performance e minimalismo.
+        Design minimalista, ultra-leve e de alta performance.
       </div>
-      <a href="#" class="hover:text-slate-300 transition-colors flex items-center gap-1">
+      <a href="#" class="hover:text-slate-900 transition-colors flex items-center gap-1 font-semibold">
         <span>Voltar ao topo</span>
         <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
       </a>
@@ -946,10 +921,10 @@
         navigator.clipboard.writeText('andersonrosantos6@gmail.com').then(() => {
           const original = copyText.textContent;
           copyText.textContent = 'E-mail copiado com sucesso!';
-          copyBtn.classList.add('border-emerald-500', 'text-emerald-400');
+          copyBtn.classList.add('border-emerald-500', 'text-emerald-600', 'bg-emerald-50');
           setTimeout(() => {
             copyText.textContent = original;
-            copyBtn.classList.remove('border-emerald-500', 'text-emerald-400');
+            copyBtn.classList.remove('border-emerald-500', 'text-emerald-600', 'bg-emerald-50');
           }, 2500);
         });
       });
@@ -961,11 +936,11 @@
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => {
-          b.classList.remove('bg-blue-600', 'text-white', 'active');
-          b.classList.add('bg-slate-800/80', 'text-slate-300');
+          b.classList.remove('bg-blue-600', 'text-white', 'active', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'text-slate-700');
         });
-        btn.classList.add('bg-blue-600', 'text-white', 'active');
-        btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+        btn.classList.add('bg-blue-600', 'text-white', 'active', 'shadow-sm');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
 
         const filter = btn.getAttribute('data-filter');
         projectCards.forEach(card => {
