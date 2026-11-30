@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg1)"/>
+  
+  <!-- Browser Frame -->
+  <rect x="30" y="25" width="540" height="310" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="55" cy="45" r="5" fill="#ef4444"/>
+  <circle cx="72" cy="45" r="5" fill="#f59e0b"/>
+  <circle cx="89" cy="45" r="5" fill="#10b981"/>
+  <rect x="115" y="38" width="220" height="14" rx="7" fill="#1e293b"/>
+  <text x="125" y="49" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">news-saas-platform.com</text>
+
+  <!-- Content Dashboard -->
+  <!-- Header Bar -->
+  <rect x="50" y="68" width="500" height="35" rx="6" fill="#1e293b" opacity="0.6"/>
+  <rect x="65" y="78" width="90" height="15" rx="4" fill="url(#accent1)"/>
+  <text x="72" y="89" fill="#ffffff" font-family="system-ui, sans-serif" font-size="9" font-weight="bold">NEWS APP v2</text>
+  <rect x="420" y="78" width="60" height="15" rx="4" fill="#3b82f6" opacity="0.3"/>
+  <text x="430" y="89" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="8">AI VIDEO ON</text>
+  <circle cx="530" cy="85" r="10" fill="#334155"/>
+
+  <!-- Left: Featured News Card -->
+  <rect x="50" y="115" width="310" height="195" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <rect x="65" y="130" width="280" height="95" rx="6" fill="#0f172a"/>
+  <!-- AI Video Mock player inside -->
+  <circle cx="205" cy="177" r="18" fill="#3b82f6" opacity="0.9"/>
+  <polygon points="201,170 213,177 201,184" fill="#ffffff"/>
+  <rect x="75" y="140" width="70" height="16" rx="4" fill="#ef4444" opacity="0.85"/>
+  <text x="82" y="152" fill="#ffffff" font-family="system-ui, sans-serif" font-size="8" font-weight="bold">AI GENERATED</text>
+
+  <rect x="65" y="235" width="180" height="12" rx="3" fill="#f8fafc"/>
+  <rect x="65" y="253" width="260" height="8" rx="2" fill="#64748b"/>
+  <rect x="65" y="267" width="220" height="8" rx="2" fill="#64748b"/>
+  <rect x="65" y="285" width="60" height="14" rx="4" fill="#2563eb" opacity="0.2"/>
+  <text x="73" y="295" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="8">Next.js 15</text>
+  <rect x="135" y="285" width="65" height="14" rx="4" fill="#10b981" opacity="0.2"/>
+  <text x="143" y="295" fill="#34d399" font-family="system-ui, sans-serif" font-size="8">Remotion AI</text>
+
+  <!-- Right: Metrics / Live feed -->
+  <rect x="375" y="115" width="175" height="92" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="390" y="135" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">PORTAIS CONECTADOS</text>
+  <text x="390" y="162" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">12 Portais</text>
+  <rect x="390" y="175" width="145" height="4" rx="2" fill="#334155"/>
+  <rect x="390" y="175" width="115" height="4" rx="2" fill="#38bdf8"/>
+  <text x="390" y="195" fill="#10b981" font-family="system-ui, sans-serif" font-size="9">+142% Engajamento</text>
+
+  <rect x="375" y="218" width="175" height="92" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="390" y="238" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">AUTOMACAO EDITORIAL</text>
+  <text x="390" y="265" fill="#10b981" font-family="system-ui, sans-serif" font-size="18" font-weight="bold">100% Cloud</text>
+  <rect x="390" y="278" width="145" height="18" rx="4" fill="#0f172a"/>
+  <text x="398" y="290" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8">Turso + Cloudflare R2</text>
+</svg>

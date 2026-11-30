@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a044e"/>
+      <stop offset="100%" stop-color="#2e0854"/>
+    </linearGradient>
+    <linearGradient id="nuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#820ad1"/>
+      <stop offset="100%" stop-color="#58088c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg5)"/>
+
+  <!-- Phone Mockup -->
+  <g transform="translate(190, 25)">
+    <rect width="220" height="310" rx="24" fill="#820ad1" stroke="#a21caf" stroke-width="2"/>
+    
+    <!-- Top Header -->
+    <circle cx="35" cy="40" r="16" fill="#a855f7" opacity="0.6"/>
+    <rect x="60" y="32" width="70" height="8" rx="4" fill="#ffffff" opacity="0.8"/>
+    <rect x="60" y="44" width="40" height="6" rx="3" fill="#e9d5ff" opacity="0.6"/>
+
+    <!-- Nubank Card -->
+    <rect x="20" y="70" width="180" height="110" rx="12" fill="#ffffff"/>
+    <text x="35" y="95" fill="#4b5563" font-family="system-ui, sans-serif" font-size="9">Conta</text>
+    <text x="35" y="120" fill="#111827" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">R$ 14.850,00</text>
+    <rect x="35" y="140" width="65" height="22" rx="6" fill="#820ad1"/>
+    <text x="43" y="154" fill="#ffffff" font-family="system-ui, sans-serif" font-size="8" font-weight="bold">Guardar</text>
+
+    <!-- Quick action buttons -->
+    <g transform="translate(20, 200)">
+      <circle cx="20" cy="20" r="18" fill="#9333ea"/>
+      <text x="12" y="24" fill="#ffffff" font-family="system-ui, sans-serif" font-size="9">Pix</text>
+      
+      <circle cx="70" cy="20" r="18" fill="#9333ea"/>
+      <text x="58" y="24" fill="#ffffff" font-family="system-ui, sans-serif" font-size="8">Pagar</text>
+      
+      <circle cx="120" cy="20" r="18" fill="#9333ea"/>
+      <text x="106" y="24" fill="#ffffff" font-family="system-ui, sans-serif" font-size="7">Transferir</text>
+      
+      <circle cx="170" cy="20" r="18" fill="#9333ea"/>
+      <text x="157" y="24" fill="#ffffff" font-family="system-ui, sans-serif" font-size="7">Recarga</text>
+    </g>
+
+    <!-- Bottom card -->
+    <rect x="20" y="255" width="180" height="40" rx="10" fill="#58088c"/>
+    <text x="35" y="278" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="9">Cartao de credito com limite</text>
+  </g>
+</svg>
