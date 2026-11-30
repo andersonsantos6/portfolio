@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anderson Santos — Engenheiro de Software | Full Stack & Mobile</title>
+  <title>Home • Anderson Santos</title>
   
   <!-- SEO & Metatags -->
-  <meta name="description" content="Portfólio profissional de Anderson Santos. Engenheiro de Software com mais de 5 anos de experiência, especializado em desenvolvimento Mobile com Flutter, plataformas Web modernas com Next.js, TypeScript e arquitetura em nuvem.">
+  <meta name="description" content="Engenheiro de Software com mais de 5 anos de experiência, especializado em desenvolvimento Mobile com Flutter, plataformas Web modernas com Next.js, TypeScript e arquitetura em nuvem.">
   <meta name="author" content="Anderson Santos">
-  <meta name="keywords" content="Anderson Santos, Software Engineer, Flutter, Dart, Next.js, React, TypeScript, Python, Firebase, Full Stack, Mobile Developer, Engenheiro de Software">
+  <meta name="keywords" content="Anderson Santos, Software Engineer, Flutter, Dart, Next.js, React, TypeScript, Python, Firebase, Engenheiro de Software">
   
   <!-- Open Graph / Redes Sociais -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andersonsantos6.github.io/portfolio/">
-  <meta property="og:title" content="Anderson Santos — Engenheiro de Software | Full Stack & Mobile">
-  <meta property="og:description" content="Engenheiro de Software com mais de 5 anos de experiência na criação de soluções móveis e plataformas web de alta performance.">
+  <meta property="og:title" content="Home • Anderson Santos">
+  <meta property="og:description" content="Engenheiro de Software com mais de 5 anos de experiência na criação de soluções móveis e plataformas web de alto desempenho.">
   <meta property="og:image" content="assets/profile-photo.jpg">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter & JetBrains Mono (Idêntico ao giftegwuenu.com) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS via CDN com Configuração Personalizada -->
+  <!-- Tailwind CSS via CDN com Configuração do Tema Cactus Minimalista -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,20 +33,26 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
-            brand: {
-              primary: '#2563eb',
-              primaryHover: '#1d4ed8',
-              slateBg: '#f8fafc',
-              slateCard: '#ffffff',
-              slateBorder: '#e2e8f0',
-              accent: '#3b82f6',
-              secondary: '#4f46e5',
-              emerald: '#059669',
-              dark: '#0f172a',
-              muted: '#64748b',
+            bgColor: 'hsl(var(--theme-bg) / <alpha-value>)',
+            textColor: 'hsl(var(--theme-text) / <alpha-value>)',
+            'accent-2': 'hsl(var(--theme-accent-2) / <alpha-value>)',
+            muted: 'hsl(var(--theme-muted) / <alpha-value>)',
+            border: 'hsl(var(--theme-border) / <alpha-value>)',
+            link: 'hsl(var(--theme-link) / <alpha-value>)',
+            accent: 'hsl(var(--theme-accent) / <alpha-value>)',
+            card: 'hsl(var(--theme-card) / <alpha-value>)',
+          },
+          animation: {
+            blink: 'blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
             }
           }
         }
@@ -54,904 +60,627 @@
     }
   </script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <style>
-    /* Estilos globais para o tema White Minimalista */
-    body {
-      background-color: #ffffff;
-      color: #0f172a;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-    
-    ::selection {
-      background: #2563eb;
-      color: #ffffff;
+    /* Design Tokens Cactus Minimalista */
+    :root {
+      --theme-bg: 40 20% 98%;        /* #fbfbf9 off-white acolhedor */
+      --theme-text: 30 10% 20%;      /* #36322e carvão suave */
+      --theme-accent-2: 30 15% 15%;  /* #2b2723 títulos e destaque */
+      --theme-muted: 30 5% 45%;      /* #76716b texto secundário */
+      --theme-border: 30 10% 88%;    /* #e4e1dc divisórias finas */
+      --theme-link: 30 15% 15%;
+      --theme-accent: 30 10% 35%;
+      --theme-card: 35 15% 95%;      /* #f4f2ee cartões sutis */
     }
 
-    /* Scrollbar personalizada minimalista */
+    html.dark {
+      color-scheme: dark;
+      --theme-bg: 30 10% 10%;        /* #1c1a18 grafite quente */
+      --theme-text: 40 15% 85%;      /* #ddd9d3 cinza claro */
+      --theme-accent-2: 40 20% 90%;  /* #ebe7e1 branco quente */
+      --theme-muted: 30 8% 55%;      /* #938c83 */
+      --theme-border: 30 10% 20%;    /* #383430 */
+      --theme-link: 40 20% 90%;
+      --theme-accent: 35 15% 70%;
+      --theme-card: 30 10% 15%;      /* #292623 */
+    }
+
+    body {
+      background-color: hsl(var(--theme-bg));
+      color: hsl(var(--theme-text));
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: hsl(var(--theme-accent-2) / 0.15);
+      color: hsl(var(--theme-accent-2));
+    }
+
+    /* Scrollbar minimalista */
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #f8fafc;
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
+      background: hsl(var(--theme-border));
+      border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    .light-nav {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-    }
-
-    .light-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .light-card:hover {
-      border-color: #93c5fd;
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-    }
-
-    .timeline-dot::before {
-      content: '';
-      position: absolute;
-      left: -29px;
-      top: 6px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #2563eb;
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 0 2px #93c5fd;
-    }
-
-    .subtle-grid {
-      background-size: 32px 32px;
-      background-image: 
-        linear-gradient(to right, rgba(226, 232, 240, 0.5) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
+      background: hsl(var(--theme-muted));
     }
   </style>
+
+  <!-- Script inline para prevenir flash do tema escuro/claro -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
 </head>
-<body class="relative min-h-screen bg-white text-slate-900 subtle-grid">
+<body class="mx-auto flex min-h-screen max-w-3xl flex-col px-4 pt-4 sm:px-8">
 
-  <!-- HEADER / NAVBAR -->
-  <header class="fixed top-0 left-0 w-full z-50 light-nav transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-          A
-        </div>
-        <div class="flex flex-col">
-          <span class="font-bold text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">Anderson Santos</span>
-          <span class="text-xs text-slate-500 tracking-wide uppercase font-semibold">Software Engineer</span>
-        </div>
-      </a>
+  <!-- HEADER -->
+  <header id="main-header" class="group relative flex items-center justify-between py-8">
+    <!-- Logo / Nome -->
+    <a href="#" class="text-lg font-semibold text-accent-2 transition-colors duration-200 hover:text-accent">
+      Anderson Santos
+    </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-        <a href="#sobre" class="hover:text-blue-600 transition-colors">Sobre</a>
-        <a href="#experiencia" class="hover:text-blue-600 transition-colors">Experiência</a>
-        <a href="#projetos" class="hover:text-blue-600 transition-colors">Projetos</a>
-        <a href="#skills" class="hover:text-blue-600 transition-colors">Habilidades</a>
-        <a href="#contato" class="hover:text-blue-600 transition-colors">Contato</a>
+    <!-- Menu & Controles -->
+    <div class="flex items-center gap-4">
+      <nav id="navigation-menu" class="flex items-center gap-6 text-sm" aria-label="Menu principal">
+        <a href="#sobre" class="text-muted transition-colors duration-200 hover:text-accent-2">
+          Sobre
+        </a>
+        <a href="#experiencia" class="text-muted transition-colors duration-200 hover:text-accent-2">
+          Experiência
+        </a>
+        <a href="#projetos" class="text-muted transition-colors duration-200 hover:text-accent-2">
+          Projetos
+        </a>
+        <a href="#contato" class="text-muted transition-colors duration-200 hover:text-accent-2">
+          Contato
+        </a>
       </nav>
 
-      <!-- Desktop CTA -->
-      <div class="hidden md:flex items-center gap-4">
-        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200 transition-all flex items-center gap-2">
-          <i data-lucide="send" class="w-4 h-4 text-blue-600"></i>
-          <span>Telegram</span>
-        </a>
-        <a href="#contato" 
-           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 transition-all flex items-center gap-2">
-          <span>Conversar</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Abrir Menu">
-        <i data-lucide="menu" class="w-6 h-6"></i>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white/98 backdrop-blur-xl px-6 py-6 space-y-4 shadow-xl">
-      <a href="#sobre" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Sobre</a>
-      <a href="#experiencia" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Experiência</a>
-      <a href="#projetos" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Projetos</a>
-      <a href="#skills" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Habilidades</a>
-      <a href="#contato" class="block text-slate-700 hover:text-blue-600 font-medium py-1">Contato</a>
-      <div class="pt-4 border-t border-slate-200 flex flex-col gap-3">
-        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold flex items-center justify-center gap-2">
-          <i data-lucide="send" class="w-4 h-4 text-blue-600"></i> Telegram
-        </a>
-        <a href="#contato" class="w-full text-center py-2.5 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
-          Conversar Comigo
-        </a>
+      <!-- Alternador de Tema (Light / Dark) -->
+      <div class="flex items-center gap-1 rounded-lg bg-card p-1" role="radiogroup" aria-label="Seleção de tema">
+        <button type="button" id="theme-toggle-btn" class="rounded-md p-1.5 text-muted transition-colors hover:text-textColor" aria-label="Alternar tema">
+          <!-- Ícone Sol (Modo Claro) -->
+          <svg id="theme-sun-icon" class="h-4 w-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Ícone Lua (Modo Escuro) -->
+          <svg id="theme-moon-icon" class="h-4 w-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="relative z-10 pt-28">
+  <main id="main" class="flex-1">
 
-    <!-- HERO SECTION (Estilo Minimalista Dribbble - White Edition) -->
-    <section id="sobre" class="max-w-6xl mx-auto px-6 pt-12 pb-20 md:pt-20 md:pb-28">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+    <!-- HERO SECTION (Typewriter e Avatar Circular) -->
+    <section class="py-8">
+      <div class="flex flex-col-reverse items-center gap-8 sm:flex-row sm:items-center sm:justify-between">
         
-        <!-- Coluna de Texto Principal -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <!-- Badge de Posicionamento Profissional -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-xs font-semibold text-blue-700 tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-            <span>Engenheiro de Software • Full Stack &amp; Mobile</span>
-          </div>
-
-          <!-- Headline Principal -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-            Construindo produtos digitais de alta performance, <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 bg-clip-text text-transparent">do mobile à nuvem.</span>
+        <!-- Conteúdo Textual -->
+        <div class="text-center sm:text-left">
+          <h1 class="text-3xl font-semibold tracking-tight text-accent-2 md:text-4xl">
+            Hi, I'm <span id="typewriter" class="inline-block"></span><span id="cursor" class="animate-blink ml-0.5 inline-block h-[1em] w-[2px] bg-accent-2 align-middle"></span>
           </h1>
 
-          <!-- Descrição Estratégica com 5 anos de experiência -->
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-            Com mais de <strong class="text-slate-900 font-semibold">5 anos de experiência</strong> sólida na área de tecnologia, atuo no desenvolvimento de ponta a ponta de aplicações móveis com <strong class="text-slate-900 font-semibold">Flutter</strong> e plataformas web modernas com <strong class="text-slate-900 font-semibold">Next.js, TypeScript e Python</strong>. Foco contínuo em arquitetura limpa, alta performance e experiência refinada para o usuário.
+          <p class="mt-4 max-w-lg text-lg leading-relaxed text-muted">
+            Software Engineer com mais de <strong class="font-medium text-textColor">5 anos de experiência</strong>. Especializado na construção de aplicações móveis de alto desempenho com <strong class="font-medium text-textColor">Flutter</strong> e ecossistemas web modernos com <strong class="font-medium text-textColor">Next.js, TypeScript e Python</strong>.
           </p>
 
-          <!-- Ações & CTAs -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projetos" class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2.5 hover:gap-3.5">
-              <span>Ver Projetos</span>
-              <i data-lucide="arrow-down" class="w-4 h-4"></i>
-            </a>
-            <a href="#contato" class="px-7 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold border border-slate-200 transition-all flex items-center gap-2">
-              <i data-lucide="mail" class="w-4 h-4 text-blue-600"></i>
-              <span>Entrar em Contato</span>
-            </a>
-          </div>
-
-          <!-- Redes Sociais & Presença Digital -->
-          <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-3.5">
-            <span class="text-xs uppercase tracking-wider text-slate-400 font-bold">Redes &amp; Links:</span>
+          <!-- Links Sociais com SVGs Oficiais -->
+          <div class="mt-5 flex items-center justify-center gap-2 sm:justify-start">
             
-            <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 hover:bg-white text-slate-600 hover:text-slate-900 transition-all shadow-sm" title="GitHub">
-              <i data-lucide="github" class="w-4 h-4"></i>
-            </a>
-
+            <!-- LinkedIn (Destaque conforme pedido) -->
             <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-white text-slate-600 hover:text-blue-600 transition-all shadow-sm" title="LinkedIn">
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
+               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
+               aria-label="LinkedIn" title="LinkedIn">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
             </a>
 
+            <!-- GitHub -->
+            <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
+               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
+               aria-label="GitHub" title="GitHub">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
             <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-400 hover:bg-white text-slate-600 hover:text-pink-600 transition-all shadow-sm" title="Instagram">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
+               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
+               aria-label="Instagram" title="Instagram">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
             </a>
 
+            <!-- Telegram -->
             <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-               class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 hover:bg-white text-slate-600 hover:text-sky-600 transition-all shadow-sm" title="Telegram">
-              <i data-lucide="send" class="w-4 h-4"></i>
+               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
+               aria-label="Telegram" title="Telegram">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.941z"/>
+              </svg>
             </a>
 
+            <!-- Linktree -->
             <a href="https://linktr.ee/AndersonSantos6" target="_blank" rel="noopener noreferrer" 
-               class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white text-xs font-semibold text-slate-700 hover:text-emerald-600 transition-all shadow-sm flex items-center gap-1.5" title="Linktree">
-              <i data-lucide="link" class="w-3.5 h-3.5"></i>
-              <span>Linktree</span>
+               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
+               aria-label="Linktree" title="Linktree">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
             </a>
-          </div>
 
-        </div>
-
-        <!-- Coluna Visual / Avatar Oficial do Linktree -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-sm">
-            
-            <!-- Sombra suave de fundo -->
-            <div class="absolute inset-0 bg-blue-100 rounded-3xl blur-2xl transform rotate-2 scale-95 opacity-70"></div>
-
-            <!-- Card do Avatar Oficial -->
-            <div class="relative rounded-3xl p-3 bg-white border border-slate-200 shadow-xl overflow-hidden">
-              <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100">
-                <img src="assets/profile-photo.jpg" alt="Anderson Santos" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
-                
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
-                
-                <!-- Info flutuante sobre a foto -->
-                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md shadow-lg">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <h3 class="text-slate-900 font-bold text-sm">Anderson Santos</h3>
-                      <p class="text-xs text-blue-600 font-semibold">Engenheiro de Software</p>
-                    </div>
-                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60">
-                      <i data-lucide="code-2" class="w-4 h-4"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Badge flutuante: 5 Anos de Experiência -->
-            <div class="absolute -bottom-6 -left-6 bg-white border border-slate-200 p-3.5 rounded-2xl shadow-xl hidden sm:flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60">
-                <i data-lucide="award" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500 font-medium">Experiência</p>
-                <p class="text-sm font-bold text-slate-900">5+ Anos no Mercado</p>
-              </div>
-            </div>
+            <!-- E-mail -->
+            <a href="mailto:andersonrosantos6@gmail.com" 
+               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
+               aria-label="E-mail" title="E-mail">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </a>
 
           </div>
         </div>
 
-      </div>
+        <!-- Foto de Perfil Oficial do Linktree (Container Circular Fiel ao giftegwuenu.com) -->
+        <div class="h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-border shadow-sm sm:h-32 sm:w-32">
+          <img src="assets/profile-photo.jpg" alt="Anderson Santos" loading="eager" decoding="async" class="h-full w-full object-cover">
+        </div>
 
-      <!-- Quick Metrics Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 pt-12 border-t border-slate-200">
-        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div class="text-3xl font-extrabold text-blue-600 tracking-tight">5+</div>
-          <div class="text-xs text-slate-600 font-semibold mt-1">Anos de Experiência</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div class="text-3xl font-extrabold text-slate-900 tracking-tight">20+</div>
-          <div class="text-xs text-slate-600 font-semibold mt-1">Repositórios &amp; Projetos</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div class="text-3xl font-extrabold text-indigo-600 tracking-tight">100%</div>
-          <div class="text-xs text-slate-600 font-semibold mt-1">Performance &amp; Clean Code</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div class="text-3xl font-extrabold text-emerald-600 tracking-tight">End-to-End</div>
-          <div class="text-xs text-slate-600 font-semibold mt-1">Do Mobile à Infra em Nuvem</div>
-        </div>
       </div>
     </section>
 
-    <!-- WORK EXPERIENCE / TRAJETÓRIA PROFISSIONAL -->
-    <section id="experiencia" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
-      <div class="space-y-4 mb-16">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
-          <i data-lucide="briefcase" class="w-4 h-4"></i>
-          <span>Trajetória Técnica</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Experiência Profissional (5+ Anos)
-        </h2>
-        <p class="text-slate-600 text-base max-w-2xl">
-          Histórico consistente na concepção e entrega de produtos digitais, aplicações mobile em Flutter e plataformas web escaláveis.
+    <!-- SEÇÃO: SOBRE & O QUE EU FAÇO -->
+    <section id="sobre" aria-label="Sobre mim" class="border-t border-border py-8">
+      <h2 class="text-xl font-semibold tracking-tight text-accent-2">
+        Sobre Mim
+      </h2>
+
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-muted">
+        <p>
+          Trabalho no desenvolvimento de software unindo qualidade arquitetural, design intuitivo e eficiência. Ao longo de mais de cinco anos de carreira, projetei e publiquei aplicativos móveis que operam de forma confiável e plataformas web voltadas para escalabilidade e produtividade.
+        </p>
+        <p>
+          Minha especialidade é transformar requisitos de negócio em código limpo, testável e de fácil manutenção, conectando o ecossistema móvel a serviços em nuvem modernos.
         </p>
       </div>
 
-      <!-- Timeline Container -->
-      <div class="relative pl-8 md:pl-10 space-y-12 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200">
+      <!-- O Que Eu Faço (Lista editorial estilo Gift Egwuenu) -->
+      <div class="mt-8 border-t border-border/50 pt-6">
+        <h3 class="text-lg font-semibold text-accent-2">O Que Eu Faço</h3>
+        
+        <ul class="mt-4 space-y-3.5">
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
+            <p class="text-sm leading-relaxed text-muted">
+              <span class="font-medium text-textColor">Engenharia Mobile (Flutter &amp; Dart)</span>: concepção e entrega de aplicativos para iOS e Android com transições a 60fps, gerenciamento de estado previsível (BLoC / Provider) e sincronização offline.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
+            <p class="text-sm leading-relaxed text-muted">
+              <span class="font-medium text-textColor">Frontend Moderno &amp; SaaS (Next.js &amp; TypeScript)</span>: construção de painéis de administração, portais escaláveis, Server-Side Rendering (SSR) e interfaces com Tailwind CSS.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
+            <p class="text-sm leading-relaxed text-muted">
+              <span class="font-medium text-textColor">Backend, Cloud &amp; APIs</span>: criação de APIs RESTful estruturadas com Node.js e Python, banco de dados relacional (PostgreSQL, MySQL, Turso) e serviços em nuvem (Cloudflare R2, Firebase, Stripe).
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: EXPERIÊNCIA PROFISSIONAL (Vinculada ao LinkedIn) -->
+    <section id="experiencia" aria-label="Experiência Profissional" class="border-t border-border py-8">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-xl font-semibold tracking-tight text-accent-2">
+          Experiência Profissional
+        </h2>
+        <!-- Link oficial para LinkedIn -->
+        <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-1.5 text-xs font-mono text-muted transition-colors hover:text-accent-2">
+          <span>Ver no LinkedIn</span>
+          <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-6 divide-y divide-border/50">
         
         <!-- Experiência 1 -->
-        <div class="relative timeline-dot group">
-          <div class="light-card p-6 md:p-8 rounded-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Engenheiro de Software Full Stack &amp; Mobile
-                </h3>
-                <p class="text-sm font-semibold text-blue-600">Consultoria Técnica &amp; Projetos Especializados</p>
-              </div>
-              <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 w-fit">
-                2022 — Presente
-              </span>
+        <article class="py-6 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium leading-snug text-accent-2 sm:text-lg">
+                Engenheiro de Software Full Stack &amp; Mobile
+              </h3>
+              <p class="text-sm text-muted">Consultoria de Software &amp; Projetos Especializados</p>
             </div>
-
-            <p class="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">
-              Atuação como engenheiro de software e arquiteto técnico no desenvolvimento de sistemas complexos de ponta a ponta. Responsável pela concepção técnica, engenharia de APIs e entrega de aplicações móveis (iOS/Android) e plataformas web escaláveis.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
-                <span>Desenvolvimento de plataforma multi-tenant de notícias e geração automatizada de vídeos curtos com IA (<strong class="text-slate-900">Next.js 15, Remotion AI, Prisma, Turso, Cloudflare R2</strong>).</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
-                <span>Criação do aplicativo de streaming de áudio <strong class="text-slate-900">RadioVerse</strong> em Flutter, garantindo áudio em segundo plano com baixa latência e integração Firebase.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
-                <span>Modelagem de banco de dados relacional e não-relacional, automações de build e integração de gateways de pagamento (Stripe).</span>
-              </li>
-            </ul>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Flutter</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Dart</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Next.js</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">TypeScript</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Prisma</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Cloudflare R2</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Firebase</span>
-            </div>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">2022 — Presente</time>
           </div>
-        </div>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            Liderança e desenvolvimento de ponta a ponta de plataformas SaaS escaláveis e aplicativos mobile nativos/híbridos. Arquiteto do portal multi-tenant de notícias com automação editorial por IA (<a href="https://github.com/andersonsantos6/news_app_v2" target="_blank" class="underline decoration-border hover:decoration-accent-2 text-textColor">News App v2</a>) e do aplicativo de áudio streaming (<a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" class="underline decoration-border hover:decoration-accent-2 text-textColor">RadioVerse</a>).
+          </p>
+
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Dart</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Next.js 15</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">TypeScript</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Prisma</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Cloudflare R2</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Firebase</span>
+          </div>
+        </article>
 
         <!-- Experiência 2 -->
-        <div class="relative timeline-dot group">
-          <div class="light-card p-6 md:p-8 rounded-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Desenvolvedor Mobile &amp; Frontend B2B
-                </h3>
-                <p class="text-sm font-semibold text-indigo-600">Aplicações Corporativas &amp; Setor Imobiliário</p>
-              </div>
-              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 w-fit">
-                2021 — 2023
-              </span>
+        <article class="py-6 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium leading-snug text-accent-2 sm:text-lg">
+                Desenvolvedor Mobile &amp; Frontend B2B
+              </h3>
+              <p class="text-sm text-muted">Sistemas Corporativos &amp; Setor Imobiliário</p>
             </div>
-
-            <p class="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">
-              Construção de aplicações corporativas voltadas para otimização de equipes externas, gerenciamento de dados comerciais e catálogo interativo para clientes finais.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
-                <span>Desenvolvimento do aplicativo móvel de <strong class="text-slate-900">Trade Marketing</strong> para auditoria de pontos de venda, relatórios com sincronização offline e métricas de gôndola.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
-                <span>Criação da aplicação <strong class="text-slate-900">Cazaki Imóveis</strong>, integrando busca imobiliária, geolocalização e navegação fluida com gerenciamento de estado moderno em Flutter.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
-                <span>Desenvolvimento de sistemas de automação interna e controle de vendas utilizando Python e bancos SQL.</span>
-              </li>
-            </ul>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Flutter Mobile</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">BLoC / Provider</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Python</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">MySQL</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">REST APIs</span>
-            </div>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">2021 — 2023</time>
           </div>
-        </div>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            Construção de aplicações corporativas móveis voltadas para equipes externas em campo (<a href="https://github.com/andersonsantos6/trade_marketing_app" target="_blank" class="underline decoration-border hover:decoration-accent-2 text-textColor">Trade Marketing App</a>) com operação 100% offline-first, e da solução imobiliária <strong class="font-medium text-textColor">Cazaki Imóveis</strong> para busca geolocalizada e catálogo interativo.
+          </p>
+
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">BLoC</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Offline Sync</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Python</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">MySQL</span>
+          </div>
+        </article>
 
         <!-- Experiência 3 -->
-        <div class="relative timeline-dot group">
-          <div class="light-card p-6 md:p-8 rounded-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Desenvolvedor Web &amp; Streaming de Mídia
-                </h3>
-                <p class="text-sm font-semibold text-slate-500">Início de Trajetória &amp; Projetos Web</p>
-              </div>
-              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 w-fit">
-                2019 — 2021
-              </span>
+        <article class="py-6 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium leading-snug text-accent-2 sm:text-lg">
+                Desenvolvedor Web &amp; Integração de Mídia
+              </h3>
+              <p class="text-sm text-muted">WebRadio Formosa &amp; Projetos Iniciais</p>
             </div>
-
-            <p class="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">
-              Criação e manutenção de plataformas web interativas focadas em transmissão de áudio online ao vivo, interface responsiva adaptável a navegadores mobile e desktop, e integração de APIs de metadados.
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">JavaScript</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">HTML5 / CSS3</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Audio API</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Git / GitHub</span>
-            </div>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">2019 — 2021</time>
           </div>
-        </div>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            Desenvolvimento de plataformas web para streaming de mídia ao vivo, consumo de streams de áudio contínuo, interface responsiva para dispositivos móveis e integração de APIs de metadados de transmissão.
+          </p>
+
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">JavaScript</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">HTML5 / CSS3</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Audio API</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Git</span>
+          </div>
+        </article>
 
       </div>
     </section>
 
-    <!-- SELECTED PROJECTS / PROJETOS EM DESTAQUE (Estilo Dribbble) -->
-    <section id="projetos" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
-            <i data-lucide="folder-git-2" class="w-4 h-4"></i>
-            <span>Portfólio de Engenharia</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Projetos em Destaque
-          </h2>
-          <p class="text-slate-600 text-base max-w-xl">
-            Aplicações móveis, plataformas SaaS e soluções em produção que demonstram profundidade técnica e design refinado.
-          </p>
-        </div>
-
-        <!-- Filter tabs -->
-        <div class="flex flex-wrap gap-2" id="project-filters">
-          <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition-all shadow-sm" data-filter="all">Todos</button>
-          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-filter="mobile">Mobile (Flutter)</button>
-          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-filter="fullstack">Full Stack &amp; SaaS</button>
-        </div>
+    <!-- SEÇÃO: PROJETOS EM DESTAQUE -->
+    <section id="projetos" aria-label="Projetos em Destaque" class="border-t border-border py-8">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-xl font-semibold tracking-tight text-accent-2">
+          Projetos em Destaque
+        </h2>
+        <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-1.5 text-xs font-mono text-muted transition-colors hover:text-accent-2">
+          <span>Ver todos no GitHub</span>
+          <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
       </div>
 
-      <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+      <div class="mt-6 divide-y divide-border/50">
 
-        <!-- Projeto 1: News App & AI Video SaaS -->
-        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="fullstack">
-          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
-            <img src="assets/projects/news_app_v2.svg" alt="News App v2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-blue-600 text-xs font-bold text-white shadow-md">
-                Full Stack &amp; AI
-              </span>
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+        <!-- Projeto 1 -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/news_app_v2" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 News App &amp; AI Video SaaS
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Plataforma multi-tenant de notícias para portais de comunicação com automação editorial, geração assistida de vídeos curtos em Remotion AI, armazenamento em Cloudflare R2 e assinaturas Stripe.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Next.js 15</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">TypeScript</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Prisma</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Turso / SQLite</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Remotion AI</span>
-              </div>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">SaaS &bull; 2026</span>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <a href="https://github.com/andersonsantos6/news_app_v2" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>Ver Código no GitHub</span>
-              </a>
-              <span class="text-xs text-slate-400 font-semibold">SaaS em Produção</span>
-            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Plataforma multi-tenant de notícias com automação editorial, geração assistida de vídeos curtos em Remotion AI, armazenamento em Cloudflare R2 e monetização com Stripe.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Next.js 15</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">TypeScript</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Prisma</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Turso</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Remotion AI</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Projeto 2: RadioVerse -->
-        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
-          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
-            <img src="assets/projects/radioverse.svg" alt="RadioVerse Streaming" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-purple-600 text-xs font-bold text-white shadow-md">
-                Mobile Flutter
-              </span>
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
+        <!-- Projeto 2 -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 RadioVerse Streaming App
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Aplicativo multiplataforma para streaming de áudio em tempo real com controle de reprodução em segundo plano, suporte a metadados dinâmicos e persistência com Firebase.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Dart</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Firebase</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Audio Service</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Cross-Platform</span>
-              </div>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Mobile &bull; Flutter</span>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 hover:text-purple-700 transition-colors">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>Ver Código no GitHub</span>
-              </a>
-              <span class="text-xs text-slate-400 font-semibold">iOS &amp; Android</span>
-            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Aplicativo multiplataforma para streaming de áudio em tempo real com controle de reprodução em segundo plano, suporte a metadados dinâmicos e persistência com Firebase.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Dart</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Firebase</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Audio Service</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Projeto 3: Cazaki Real Estate -->
-        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
-          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
-            <img src="assets/projects/cazaki.svg" alt="Cazaki Imóveis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-emerald-600 text-xs font-bold text-white shadow-md">
-                Mobile &amp; Web
-              </span>
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+        <!-- Projeto 3 -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 Cazaki Imóveis (App &amp; Portal)
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Solução para busca, filtros inteligentes e catálogo interativo de imóveis. Desenvolvido com Flutter garantindo alta performance de renderização de listas e agendamento de visitas.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Dart</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Clean Architecture</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">REST API</span>
-              </div>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Mobile &bull; Imobiliária</span>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>Ver Perfil no GitHub</span>
-              </a>
-              <span class="text-xs text-slate-400 font-semibold">B2C Imobiliário</span>
-            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Solução para busca, filtros inteligentes e catálogo interativo de imóveis. Desenvolvido com Flutter garantindo alta performance de renderização de listas e agendamento de visitas.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Clean Architecture</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">REST API</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Projeto 4: Trade Marketing App -->
-        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
-          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
-            <img src="assets/projects/trade_marketing.svg" alt="Trade Marketing App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-indigo-600 text-xs font-bold text-white shadow-md">
-                Corporativo B2B
-              </span>
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+        <!-- Projeto 4 -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/trade_marketing_app" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 Trade Marketing App
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Aplicativo empresarial para acompanhamento de promotores de vendas, auditoria de gôndolas e registro de dados de campo com suporte à operação offline.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">State Management</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Offline-first</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Data Sync</span>
-              </div>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">B2B &bull; Offline-first</span>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <a href="https://github.com/andersonsantos6/trade_marketing_app" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>Ver Código no GitHub</span>
-              </a>
-              <span class="text-xs text-slate-400 font-semibold">Operação Corporativa</span>
-            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Aplicativo empresarial para acompanhamento de promotores de vendas, auditoria de gôndolas e registro de dados de campo com suporte à operação offline.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">BLoC</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Sync Engine</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Projeto 5: Nubank UI/UX Clone -->
-        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="mobile">
-          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden group">
-            <img src="assets/projects/nubank_clone.svg" alt="Nubank Clone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-purple-700 text-xs font-bold text-white shadow-md">
-                UI / UX Pixel-Perfect
-              </span>
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
+        <!-- Projeto 5 -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/nubank-clone" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 Nubank Interface Clone
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Recriação de interface complexa de aplicativo fintech em Flutter, demonstrando domínio de microinterações, transições de tela e widgets customizados.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Flutter</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Custom Animations</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Design System</span>
-              </div>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Fintech &bull; UI/UX</span>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <a href="https://github.com/andersonsantos6/nubank-clone" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 hover:text-purple-700 transition-colors">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>Ver Código no GitHub</span>
-              </a>
-              <span class="text-xs text-slate-400 font-semibold">Showcase UI</span>
-            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Recriação fiel de interface financeira complexa em Flutter, demonstrando precisão visual, animações fluidas e design system de alta qualidade.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Animations</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Design System</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Projeto 6: Sales System Python -->
-        <div class="project-card light-card rounded-2xl overflow-hidden flex flex-col shadow-sm" data-category="fullstack">
-          <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden flex items-center justify-center p-8 group">
-            <div class="w-full h-full rounded-xl bg-white border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Backend &amp; SQL</span>
-                <i data-lucide="database" class="w-5 h-5 text-sky-600"></i>
-              </div>
-              <div>
-                <p class="text-slate-900 font-bold text-lg">Sales &amp; Stock Engine</p>
-                <p class="text-xs text-slate-500">Controle analítico de vendas e inventário</p>
-              </div>
-              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                <div class="bg-sky-500 h-full w-4/5 rounded-full"></div>
-              </div>
-            </div>
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 rounded-full bg-sky-600 text-xs font-bold text-white shadow-md">
-                Python &amp; SQL
-              </span>
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1 justify-between bg-white">
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+        <!-- Projeto 6 -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/sales-system-python" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 Sales Management System
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Sistema desenvolvido em Python para controle automatizado de vendas, fluxo de caixa, gestão de estoque e geração de relatórios de desempenho operacional.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Python</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">MySQL</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Data Processing</span>
-              </div>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Python &bull; SQL</span>
             </div>
-            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <a href="https://github.com/andersonsantos6/sales-system-python" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>Ver Código no GitHub</span>
-              </a>
-              <span class="text-xs text-slate-400 font-semibold">Desktop &amp; Back</span>
-            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Sistema para controle automatizado de vendas, fluxo de caixa, gestão de estoque e emissão de relatórios operacionais.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Python</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">MySQL</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Backend</span>
           </div>
-        </div>
+        </article>
 
       </div>
     </section>
 
-    <!-- SKILLS & TECH STACK -->
-    <section id="skills" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
-      <div class="space-y-4 mb-16 text-center max-w-2xl mx-auto">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
-          <i data-lucide="cpu" class="w-4 h-4"></i>
-          <span>Domínio Técnico</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Habilidades &amp; Tecnologias
-        </h2>
-        <p class="text-slate-600 text-base">
-          Ferramentas e padrões de engenharia aplicados diariamente para conceber produtos robustos e escaláveis.
-        </p>
-      </div>
+    <!-- SEÇÃO: CONTATO / VAMOS CONVERSAR -->
+    <section id="contato" aria-label="Contato" class="border-t border-border py-8">
+      <h2 class="text-xl font-semibold tracking-tight text-accent-2">
+        Vamos Conversar
+      </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <!-- Categoria 1: Mobile -->
-        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
-          <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
-            <i data-lucide="smartphone" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Mobile Engineering</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Desenvolvimento multiplataforma fluido com foco em UX e renderização 60fps.</p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Flutter</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Dart</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Android (Kotlin)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">BLoC &amp; Provider</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Clean Architecture</span>
-          </div>
-        </div>
+      <p class="mt-4 text-base leading-relaxed text-muted">
+        Estou sempre aberto a conversar sobre novos projetos de software, oportunidades técnicas, desenvolvimento de aplicativos móveis ou arquitetura de plataformas web.
+      </p>
 
-        <!-- Categoria 2: Frontend Web -->
-        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
-          <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center">
-            <i data-lucide="layout" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Frontend Web</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Interfaces reativas, aplicações SSR/SSG e design systems modernos.</p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">React</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Next.js 14/15</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">TypeScript</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Tailwind CSS</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">HTML5 Semântico</span>
-          </div>
-        </div>
+      <div class="mt-6 flex flex-wrap gap-4 text-sm font-medium">
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2.5 text-textColor transition-colors hover:text-accent-2 border border-border/60">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          <span>Conectar no LinkedIn</span>
+        </a>
 
-        <!-- Categoria 3: Backend & APIs -->
-        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
-          <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
-            <i data-lucide="server" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Backend &amp; APIs</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Serviços escaláveis, rotas autenticadas e regras de negócio sólidas.</p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Node.js</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Python</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Prisma ORM</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">RESTful APIs</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Stripe Payments</span>
-          </div>
-        </div>
+        <!-- Telegram -->
+        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2.5 text-textColor transition-colors hover:text-accent-2 border border-border/60">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.941z"/></svg>
+          <span>Conversar no Telegram</span>
+        </a>
 
-        <!-- Categoria 4: Cloud & Dados -->
-        <div class="light-card p-6 rounded-2xl space-y-4 shadow-sm">
-          <div class="w-12 h-12 rounded-xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center">
-            <i data-lucide="database" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Cloud &amp; Banco de Dados</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Infraestrutura em nuvem, armazenamento de mídia e persistência relacional.</p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">PostgreSQL</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">MySQL</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Turso / SQLite</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Firebase Suite</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-700 font-semibold">Cloudflare R2</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT / CONTATO DIRETO -->
-    <section id="contato" class="max-w-4xl mx-auto px-6 py-24 border-t border-slate-200 text-center">
-      <div class="space-y-6">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-600 font-bold">
-          <i data-lucide="message-square" class="w-4 h-4"></i>
-          <span>Vamos Conversar</span>
-        </div>
-
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          Vamos construir algo extraordinário juntos?
-        </h2>
-
-        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-          Seja para o desenvolvimento de um aplicativo móvel em Flutter, criação de uma plataforma SaaS escalável ou consultoria em engenharia de software, estou à disposição.
-        </p>
-
-        <!-- Botões de Contato Primários -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
-          
-          <!-- Botão Copiar E-mail com feedback visual -->
-          <button id="copy-email-btn" class="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold border border-slate-200 transition-all flex items-center gap-2.5 shadow-sm group">
-            <i data-lucide="copy" class="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform"></i>
-            <span id="copy-text">andersonrosantos6@gmail.com</span>
-          </button>
-
-          <!-- Telegram -->
-          <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-             class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Conversar no Telegram</span>
-          </a>
-
-          <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
-             class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold border border-slate-300 transition-all flex items-center gap-2 shadow-sm">
-            <i data-lucide="linkedin" class="w-4 h-4 text-blue-600"></i>
-            <span>Conectar no LinkedIn</span>
-          </a>
-
-        </div>
-
-        <!-- Todos os canais em ícones -->
-        <div class="pt-10 flex items-center justify-center gap-4">
-          <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all shadow-sm" title="GitHub">
-            <i data-lucide="github" class="w-5 h-5"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-blue-600 transition-all shadow-sm" title="LinkedIn">
-            <i data-lucide="linkedin" class="w-5 h-5"></i>
-          </a>
-          <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-pink-600 transition-all shadow-sm" title="Instagram">
-            <i data-lucide="instagram" class="w-5 h-5"></i>
-          </a>
-          <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-sky-600 transition-all shadow-sm" title="Telegram">
-            <i data-lucide="send" class="w-5 h-5"></i>
-          </a>
-          <a href="https://linktr.ee/AndersonSantos6" target="_blank" rel="noopener noreferrer" 
-             class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white flex items-center justify-center text-slate-600 hover:text-emerald-600 transition-all shadow-sm" title="Linktree">
-            <i data-lucide="link" class="w-5 h-5"></i>
-          </a>
-        </div>
-
+        <!-- Copiar E-mail -->
+        <button type="button" id="copy-email-btn" 
+           class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2.5 text-textColor transition-colors hover:text-accent-2 border border-border/60 cursor-pointer">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span id="copy-text">andersonrosantos6@gmail.com</span>
+        </button>
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-slate-200 bg-slate-50 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-slate-700">Anderson Santos</span>
-        <span>•</span>
-        <span>Engenheiro de Software</span>
+  <footer class="mt-auto border-t border-border/50 py-10">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      
+      <!-- Links de Redes -->
+      <div class="flex flex-wrap gap-5 text-sm text-muted">
+        <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+          LinkedIn
+        </a>
+        <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+          GitHub
+        </a>
+        <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+          Instagram
+        </a>
+        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+          Telegram
+        </a>
+        <a href="https://linktr.ee/AndersonSantos6" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+          Linktree
+        </a>
       </div>
-      <div>
-        Design minimalista, ultra-leve e de alta performance.
-      </div>
-      <a href="#" class="hover:text-slate-900 transition-colors flex items-center gap-1 font-semibold">
-        <span>Voltar ao topo</span>
-        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-      </a>
+
+      <!-- Copyright -->
+      <p class="text-xs text-muted">
+        &copy; 2026 Anderson Santos. Todos os direitos reservados.
+      </p>
+
     </div>
   </footer>
 
-  <!-- Scripts Interativos Leves -->
+  <!-- Scripts Interativos (Typewriter, Tema & Copiar E-mail) -->
   <script>
-    // Inicializar ícones Lucide
-    lucide.createIcons();
-
-    // Menu Mobile Toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-      // Fechar menu ao clicar em links
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-        });
-      });
-    }
-
-    // Copiar E-mail para Área de Transferência
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyText = document.getElementById('copy-text');
-    if (copyBtn && copyText) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('andersonrosantos6@gmail.com').then(() => {
-          const original = copyText.textContent;
-          copyText.textContent = 'E-mail copiado com sucesso!';
-          copyBtn.classList.add('border-emerald-500', 'text-emerald-600', 'bg-emerald-50');
-          setTimeout(() => {
-            copyText.textContent = original;
-            copyBtn.classList.remove('border-emerald-500', 'text-emerald-600', 'bg-emerald-50');
-          }, 2500);
-        });
-      });
-    }
-
-    // Filtro de Projetos
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => {
-          b.classList.remove('bg-blue-600', 'text-white', 'active', 'shadow-sm');
-          b.classList.add('bg-slate-100', 'text-slate-700');
-        });
-        btn.classList.add('bg-blue-600', 'text-white', 'active', 'shadow-sm');
-        btn.classList.remove('bg-slate-100', 'text-slate-700');
-
-        const filter = btn.getAttribute('data-filter');
-        projectCards.forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.style.display = 'flex';
+    // 1. Efeito Typewriter Dinâmico
+    (function initTypewriter() {
+      const el = document.getElementById("typewriter");
+      const text = "Anderson Santos";
+      let i = 0;
+      function type() {
+        if (el) {
+          el.textContent = text.slice(0, i);
+          i++;
+          if (i <= text.length) {
+            setTimeout(type, 110);
           } else {
-            card.style.display = 'none';
+            const cursor = document.getElementById("cursor");
+            if (cursor) {
+              setTimeout(() => cursor.remove(), 2500);
+            }
           }
+        }
+      }
+      type();
+    })();
+
+    // 2. Alternador de Tema (Light / Dark)
+    (function initThemeToggle() {
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      const sunIcon = document.getElementById('theme-sun-icon');
+      const moonIcon = document.getElementById('theme-moon-icon');
+
+      function updateIcons(isDark) {
+        if (isDark) {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+
+      const isCurrentDark = document.documentElement.classList.contains('dark');
+      updateIcons(isCurrentDark);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          updateIcons(isDark);
         });
-      });
-    });
+      }
+    })();
+
+    // 3. Copiar E-mail com Feedback
+    (function initCopyEmail() {
+      const btn = document.getElementById('copy-email-btn');
+      const text = document.getElementById('copy-text');
+      if (btn && text) {
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText('andersonrosantos6@gmail.com').then(() => {
+            const original = text.textContent;
+            text.textContent = 'E-mail copiado!';
+            setTimeout(() => {
+              text.textContent = original;
+            }, 2000);
+          });
+        });
+      }
+    })();
   </script>
 </body>
 </html>
