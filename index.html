@@ -6,21 +6,21 @@
   <title>Home • Anderson Santos</title>
   
   <!-- SEO & Metatags -->
-  <meta name="description" content="Engenheiro de Software com mais de 5 anos de experiência, especializado em desenvolvimento Mobile com Flutter, plataformas Web modernas com Next.js, TypeScript e arquitetura em nuvem.">
+  <meta name="description" content="Portfólio profissional de Anderson Santos. Desenvolvedor Flutter & Engenheiro de Software especializado em aplicações móveis e sistemas com Flutter, Dart, Firebase, Python e MySQL.">
   <meta name="author" content="Anderson Santos">
-  <meta name="keywords" content="Anderson Santos, Software Engineer, Flutter, Dart, Next.js, React, TypeScript, Python, Firebase, Engenheiro de Software">
+  <meta name="keywords" content="Anderson Santos, Desenvolvedor Flutter, Flutter Developer, Dart, Firebase, Python, MySQL, JustAppsBR, AIDA Finanças, São José do Jacuípe">
   
   <!-- Open Graph / Redes Sociais -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andersonsantos6.github.io/portfolio/">
   <meta property="og:title" content="Home • Anderson Santos">
-  <meta property="og:description" content="Engenheiro de Software com mais de 5 anos de experiência na criação de soluções móveis e plataformas web de alto desempenho.">
+  <meta property="og:description" content="Desenvolvedor Flutter & Engenheiro de Software com experiência na criação de soluções móveis e sistemas com Flutter, Firebase, Python e MySQL.">
   <meta property="og:image" content="assets/profile-photo.jpg">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
-  <!-- Google Fonts: Inter & JetBrains Mono (Idêntico ao giftegwuenu.com) -->
+  <!-- Google Fonts: Inter & JetBrains Mono (Estilo giftegwuenu.com) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -61,23 +61,23 @@
   </script>
 
   <style>
-    /* Design Tokens Cactus Minimalista */
+    /* Design Tokens Cactus Minimalista (Fiel a giftegwuenu.com) */
     :root {
-      --theme-bg: 40 20% 98%;        /* #fbfbf9 off-white acolhedor */
-      --theme-text: 30 10% 20%;      /* #36322e carvão suave */
-      --theme-accent-2: 30 15% 15%;  /* #2b2723 títulos e destaque */
-      --theme-muted: 30 5% 45%;      /* #76716b texto secundário */
-      --theme-border: 30 10% 88%;    /* #e4e1dc divisórias finas */
+      --theme-bg: 40 20% 98%;        /* #fbfbf9 */
+      --theme-text: 30 10% 20%;      /* #36322e */
+      --theme-accent-2: 30 15% 15%;  /* #2b2723 */
+      --theme-muted: 30 5% 45%;      /* #76716b */
+      --theme-border: 30 10% 88%;    /* #e4e1dc */
       --theme-link: 30 15% 15%;
       --theme-accent: 30 10% 35%;
-      --theme-card: 35 15% 95%;      /* #f4f2ee cartões sutis */
+      --theme-card: 35 15% 95%;      /* #f4f2ee */
     }
 
     html.dark {
       color-scheme: dark;
-      --theme-bg: 30 10% 10%;        /* #1c1a18 grafite quente */
-      --theme-text: 40 15% 85%;      /* #ddd9d3 cinza claro */
-      --theme-accent-2: 40 20% 90%;  /* #ebe7e1 branco quente */
+      --theme-bg: 30 10% 10%;        /* #1c1a18 */
+      --theme-text: 40 15% 85%;      /* #ddd9d3 */
+      --theme-accent-2: 40 20% 90%;  /* #ebe7e1 */
       --theme-muted: 30 8% 55%;      /* #938c83 */
       --theme-border: 30 10% 20%;    /* #383430 */
       --theme-link: 40 20% 90%;
@@ -101,7 +101,6 @@
       color: hsl(var(--theme-accent-2));
     }
 
-    /* Scrollbar minimalista */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -117,7 +116,7 @@
     }
   </style>
 
-  <!-- Script inline para prevenir flash do tema escuro/claro -->
+  <!-- Script inline para prevenir flash do tema -->
   <script>
     (function() {
       const savedTheme = localStorage.getItem('theme');
@@ -141,14 +140,17 @@
     <!-- Menu & Controles -->
     <div class="flex items-center gap-4">
       <nav id="navigation-menu" class="flex items-center gap-6 text-sm" aria-label="Menu principal">
-        <a href="#sobre" class="text-muted transition-colors duration-200 hover:text-accent-2">
-          Sobre
-        </a>
         <a href="#experiencia" class="text-muted transition-colors duration-200 hover:text-accent-2">
           Experiência
         </a>
         <a href="#projetos" class="text-muted transition-colors duration-200 hover:text-accent-2">
           Projetos
+        </a>
+        <a href="#habilidades" class="text-muted transition-colors duration-200 hover:text-accent-2">
+          Skills
+        </a>
+        <a href="#formacao" class="text-muted transition-colors duration-200 hover:text-accent-2">
+          Formação
         </a>
         <a href="#contato" class="text-muted transition-colors duration-200 hover:text-accent-2">
           Contato
@@ -158,7 +160,7 @@
       <!-- Alternador de Tema (Light / Dark) -->
       <div class="flex items-center gap-1 rounded-lg bg-card p-1" role="radiogroup" aria-label="Seleção de tema">
         <button type="button" id="theme-toggle-btn" class="rounded-md p-1.5 text-muted transition-colors hover:text-textColor" aria-label="Alternar tema">
-          <!-- Ícone Sol (Modo Claro) -->
+          <!-- Sol (Modo Claro) -->
           <svg id="theme-sun-icon" class="h-4 w-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -170,7 +172,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <!-- Ícone Lua (Modo Escuro) -->
+          <!-- Lua (Modo Escuro) -->
           <svg id="theme-moon-icon" class="h-4 w-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -192,16 +194,16 @@
           </h1>
 
           <p class="mt-4 max-w-lg text-lg leading-relaxed text-muted">
-            Software Engineer com mais de <strong class="font-medium text-textColor">5 anos de experiência</strong>. Especializado na construção de aplicações móveis de alto desempenho com <strong class="font-medium text-textColor">Flutter</strong> e ecossistemas web modernos com <strong class="font-medium text-textColor">Next.js, TypeScript e Python</strong>.
+            Desenvolvedor Flutter &amp; Engenheiro de Software baseado em <strong class="font-medium text-textColor">São José do Jacuípe, BA</strong>. Especializado na construção de aplicações móveis completas e reativas com <strong class="font-medium text-textColor">Flutter, Dart e Firebase</strong>, além de desenvolvimento backend com <strong class="font-medium text-textColor">Python e MySQL</strong>.
           </p>
 
-          <!-- Links Sociais com SVGs Oficiais -->
+          <!-- Links Sociais e de Contato Direto -->
           <div class="mt-5 flex items-center justify-center gap-2 sm:justify-start">
             
-            <!-- LinkedIn (Destaque conforme pedido) -->
-            <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
+            <!-- LinkedIn Oficial do CV -->
+            <a href="https://linkedin.com/in/anderson-santos6" target="_blank" rel="noopener noreferrer" 
                class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
-               aria-label="LinkedIn" title="LinkedIn">
+               aria-label="LinkedIn" title="LinkedIn: linkedin.com/in/anderson-santos6">
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
               </svg>
@@ -210,18 +212,18 @@
             <!-- GitHub -->
             <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
                class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
-               aria-label="GitHub" title="GitHub">
+               aria-label="GitHub" title="GitHub: github.com/andersonsantos6">
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
               </svg>
             </a>
 
-            <!-- Instagram -->
-            <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" 
+            <!-- WhatsApp Oficial do CV -->
+            <a href="https://wa.me/5574999495240" target="_blank" rel="noopener noreferrer" 
                class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
-               aria-label="Instagram" title="Instagram">
+               aria-label="WhatsApp" title="WhatsApp: (74) 99949-5240">
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
               </svg>
             </a>
 
@@ -234,20 +236,10 @@
               </svg>
             </a>
 
-            <!-- Linktree -->
-            <a href="https://linktr.ee/AndersonSantos6" target="_blank" rel="noopener noreferrer" 
+            <!-- E-mail Oficial do CV -->
+            <a href="mailto:andersonsantos.programer@gmail.com" 
                class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
-               aria-label="Linktree" title="Linktree">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-              </svg>
-            </a>
-
-            <!-- E-mail -->
-            <a href="mailto:andersonrosantos6@gmail.com" 
-               class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-card hover:text-accent-2" 
-               aria-label="E-mail" title="E-mail">
+               aria-label="E-mail" title="E-mail: andersonsantos.programer@gmail.com">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
@@ -256,7 +248,7 @@
           </div>
         </div>
 
-        <!-- Foto de Perfil Oficial do Linktree (Container Circular Fiel ao giftegwuenu.com) -->
+        <!-- Foto de Perfil Oficial (Avatar Circular Fiel ao giftegwuenu.com) -->
         <div class="h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-border shadow-sm sm:h-32 sm:w-32">
           <img src="assets/profile-photo.jpg" alt="Anderson Santos" loading="eager" decoding="async" class="h-full w-full object-cover">
         </div>
@@ -264,56 +256,13 @@
       </div>
     </section>
 
-    <!-- SEÇÃO: SOBRE & O QUE EU FAÇO -->
-    <section id="sobre" aria-label="Sobre mim" class="border-t border-border py-8">
-      <h2 class="text-xl font-semibold tracking-tight text-accent-2">
-        Sobre Mim
-      </h2>
-
-      <div class="mt-4 space-y-4 text-base leading-relaxed text-muted">
-        <p>
-          Trabalho no desenvolvimento de software unindo qualidade arquitetural, design intuitivo e eficiência. Ao longo de mais de cinco anos de carreira, projetei e publiquei aplicativos móveis que operam de forma confiável e plataformas web voltadas para escalabilidade e produtividade.
-        </p>
-        <p>
-          Minha especialidade é transformar requisitos de negócio em código limpo, testável e de fácil manutenção, conectando o ecossistema móvel a serviços em nuvem modernos.
-        </p>
-      </div>
-
-      <!-- O Que Eu Faço (Lista editorial estilo Gift Egwuenu) -->
-      <div class="mt-8 border-t border-border/50 pt-6">
-        <h3 class="text-lg font-semibold text-accent-2">O Que Eu Faço</h3>
-        
-        <ul class="mt-4 space-y-3.5">
-          <li class="flex gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
-            <p class="text-sm leading-relaxed text-muted">
-              <span class="font-medium text-textColor">Engenharia Mobile (Flutter &amp; Dart)</span>: concepção e entrega de aplicativos para iOS e Android com transições a 60fps, gerenciamento de estado previsível (BLoC / Provider) e sincronização offline.
-            </p>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
-            <p class="text-sm leading-relaxed text-muted">
-              <span class="font-medium text-textColor">Frontend Moderno &amp; SaaS (Next.js &amp; TypeScript)</span>: construção de painéis de administração, portais escaláveis, Server-Side Rendering (SSR) e interfaces com Tailwind CSS.
-            </p>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
-            <p class="text-sm leading-relaxed text-muted">
-              <span class="font-medium text-textColor">Backend, Cloud &amp; APIs</span>: criação de APIs RESTful estruturadas com Node.js e Python, banco de dados relacional (PostgreSQL, MySQL, Turso) e serviços em nuvem (Cloudflare R2, Firebase, Stripe).
-            </p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SEÇÃO: EXPERIÊNCIA PROFISSIONAL (Vinculada ao LinkedIn) -->
+    <!-- SEÇÃO: EXPERIÊNCIA PROFISSIONAL (Do Currículo Oficial) -->
     <section id="experiencia" aria-label="Experiência Profissional" class="border-t border-border py-8">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xl font-semibold tracking-tight text-accent-2">
           Experiência Profissional
         </h2>
-        <!-- Link oficial para LinkedIn -->
-        <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
+        <a href="https://linkedin.com/in/anderson-santos6" target="_blank" rel="noopener noreferrer" 
            class="inline-flex items-center gap-1.5 text-xs font-mono text-muted transition-colors hover:text-accent-2">
           <span>Ver no LinkedIn</span>
           <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -324,94 +273,91 @@
 
       <div class="mt-6 divide-y divide-border/50">
         
-        <!-- Experiência 1 -->
+        <!-- Experiência 1: JustAppsBR -->
         <article class="py-6 first:pt-0 last:pb-0">
           <div class="flex items-start justify-between gap-4">
             <div>
               <h3 class="text-base font-medium leading-snug text-accent-2 sm:text-lg">
-                Engenheiro de Software Full Stack &amp; Mobile
+                Junior Flutter Developer
               </h3>
-              <p class="text-sm text-muted">Consultoria de Software &amp; Projetos Especializados</p>
+              <p class="text-sm font-medium text-textColor">JustAppsBR &bull; <span class="text-muted font-normal">Remoto</span></p>
             </div>
-            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">2022 — Presente</time>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">Atual</time>
           </div>
 
           <p class="mt-2.5 text-sm leading-relaxed text-muted">
-            Liderança e desenvolvimento de ponta a ponta de plataformas SaaS escaláveis e aplicativos mobile nativos/híbridos. Arquiteto do portal multi-tenant de notícias com automação editorial por IA (<a href="https://github.com/andersonsantos6/news_app_v2" target="_blank" class="underline decoration-border hover:decoration-accent-2 text-textColor">News App v2</a>) e do aplicativo de áudio streaming (<a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" class="underline decoration-border hover:decoration-accent-2 text-textColor">RadioVerse</a>).
+            Atuação remota como desenvolvedor Flutter júnior com foco no desenvolvimento de telas de alta fidelidade visual, integração de APIs RESTful, implementação e configuração de pacotes externos, e levantamento de requisitos técnicos junto à equipe de produto.
           </p>
 
           <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
             <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Flutter</span>
             <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Dart</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Next.js 15</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">TypeScript</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Prisma</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Cloudflare R2</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Firebase</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">API Integration</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Packages</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Requirements</span>
           </div>
         </article>
 
-        <!-- Experiência 2 -->
+        <!-- Experiência 2: AIDA Finanças -->
         <article class="py-6 first:pt-0 last:pb-0">
           <div class="flex items-start justify-between gap-4">
             <div>
               <h3 class="text-base font-medium leading-snug text-accent-2 sm:text-lg">
-                Desenvolvedor Mobile &amp; Frontend B2B
+                Junior Flutter Developer
               </h3>
-              <p class="text-sm text-muted">Sistemas Corporativos &amp; Setor Imobiliário</p>
+              <p class="text-sm font-medium text-textColor">AIDA Finanças &bull; <span class="text-muted font-normal">Startup</span></p>
             </div>
-            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">2021 — 2023</time>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">Startup</time>
           </div>
 
           <p class="mt-2.5 text-sm leading-relaxed text-muted">
-            Construção de aplicações corporativas móveis voltadas para equipes externas em campo (<a href="https://github.com/andersonsantos6/trade_marketing_app" target="_blank" class="underline decoration-border hover:decoration-accent-2 text-textColor">Trade Marketing App</a>) com operação 100% offline-first, e da solução imobiliária <strong class="font-medium text-textColor">Cazaki Imóveis</strong> para busca geolocalizada e catálogo interativo.
+            Contribuição ativa na criação de um aplicativo móvel voltado para gestão financeira. Desenvolvimento de novas funcionalidades, aprimoramento da interface de usuário, integração de recursos essenciais e otimização da eficiência da aplicação, atuando em estreita colaboração com a equipe para atender às necessidades dos usuários.
           </p>
 
           <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
             <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Flutter</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">BLoC</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Offline Sync</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Python</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">MySQL</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Dart</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Gestão Financeira</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">UI/UX Optimization</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">State Management</span>
           </div>
         </article>
 
-        <!-- Experiência 3 -->
+        <!-- Experiência 3: Prefeitura Municipal de São José do Jacuípe -->
         <article class="py-6 first:pt-0 last:pb-0">
           <div class="flex items-start justify-between gap-4">
             <div>
               <h3 class="text-base font-medium leading-snug text-accent-2 sm:text-lg">
-                Desenvolvedor Web &amp; Integração de Mídia
+                Estágio / Visitador
               </h3>
-              <p class="text-sm text-muted">WebRadio Formosa &amp; Projetos Iniciais</p>
+              <p class="text-sm font-medium text-textColor">Prefeitura Municipal de São José do Jacuípe – BA</p>
             </div>
-            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">2019 — 2021</time>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">Fev. 2020 — Jun. 2020</time>
           </div>
 
           <p class="mt-2.5 text-sm leading-relaxed text-muted">
-            Desenvolvimento de plataformas web para streaming de mídia ao vivo, consumo de streams de áudio contínuo, interface responsiva para dispositivos móveis e integração de APIs de metadados de transmissão.
+            Estágio no programa federal &ldquo;Criança Feliz&rdquo; atuando como visitador, realizando atividades de estímulo cognitivo infantil e elaboração de relatórios de acompanhamento e desenvolvimento social.
           </p>
 
           <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">JavaScript</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">HTML5 / CSS3</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Audio API</span>
-            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Git</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Relatórios</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Desenvolvimento Social</span>
+            <span class="rounded-full bg-accent-2/5 px-2.5 py-0.5 text-xs text-muted">Comunicação</span>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- SEÇÃO: PROJETOS EM DESTAQUE -->
-    <section id="projetos" aria-label="Projetos em Destaque" class="border-t border-border py-8">
+    <!-- SEÇÃO: PROJETOS (Do Currículo Oficial & GitHub) -->
+    <section id="projetos" aria-label="Projetos" class="border-t border-border py-8">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xl font-semibold tracking-tight text-accent-2">
-          Projetos em Destaque
+          Projetos
         </h2>
         <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" 
            class="inline-flex items-center gap-1.5 text-xs font-mono text-muted transition-colors hover:text-accent-2">
-          <span>Ver todos no GitHub</span>
+          <span>github.com/andersonsantos6</span>
           <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
           </svg>
@@ -420,17 +366,83 @@
 
       <div class="mt-6 divide-y divide-border/50">
 
-        <!-- Projeto 1 -->
+        <!-- Projeto 1: VTV – Tv para Todos -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/tv_project" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
+                VTV – Tv para Todos
+              </h3>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Flutter &bull; Streaming</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Aplicativo móvel para transmissão contínua de canais abertos de TV. Conta com sistema de autenticação via Firebase Authentication, persistência com Firebase Realtime Database, gerenciamento de estado estruturado com Provider e setState, e arquitetura de software MVC.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Dart</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Firebase Auth</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Realtime Database</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Provider</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">MVC</span>
+          </div>
+        </article>
+
+        <!-- Projeto 2: VADAG – Sistema de Vendas -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/sales-system-python" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
+                VADAG – Sistema de Vendas
+              </h3>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Python &bull; MySQL</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Sistema de gestão de vendas para estabelecimentos comerciais (Back-End). Módulos completos para cadastro e controle de clientes, funcionários, fornecedores, fabricantes e produtos, com integração direta ao sistema de gerenciamento de banco de dados MySQL (SGBD).
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Python</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">MySQL</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Back-End</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">DBMS</span>
+          </div>
+        </article>
+
+        <!-- Projeto 3: Formosa - Web Rádio -->
+        <article class="py-6 first:pt-0 last:pb-0">
+          <a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
+                Formosa - Web Rádio
+              </h3>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Flutter &bull; Zeno Media</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Web App para transmissão ao vivo da programação de rádio online. Integração completa do serviço de streaming da emissora (Zeno Media) com software controlador, gerenciamento de estado reativo com Provider e uso do pacote audioplayers para reprodução contínua.
+            </p>
+          </a>
+          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Dart</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Zeno Media</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Provider</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">audioplayers</span>
+          </div>
+        </article>
+
+        <!-- Projeto 4: News App v2 & AI Video SaaS -->
         <article class="py-6 first:pt-0 last:pb-0">
           <a href="https://github.com/andersonsantos6/news_app_v2" target="_blank" rel="noopener noreferrer" class="group block">
             <div class="flex items-start justify-between gap-4">
               <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 News App &amp; AI Video SaaS
               </h3>
-              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">SaaS &bull; 2026</span>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">SaaS &bull; Next.js</span>
             </div>
             <p class="mt-2 text-sm leading-relaxed text-muted">
-              Plataforma multi-tenant de notícias com automação editorial, geração assistida de vídeos curtos em Remotion AI, armazenamento em Cloudflare R2 e monetização com Stripe.
+              Plataforma multi-tenant de notícias com automação editorial, geração assistida de vídeos curtos em Remotion AI, banco de dados Turso e Cloudflare R2.
             </p>
           </a>
           <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
@@ -438,145 +450,145 @@
             <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">TypeScript</span>
             <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Prisma</span>
             <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Turso</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Remotion AI</span>
           </div>
         </article>
 
-        <!-- Projeto 2 -->
-        <article class="py-6 first:pt-0 last:pb-0">
-          <a href="https://github.com/andersonsantos6/webRadio-Formosa" target="_blank" rel="noopener noreferrer" class="group block">
-            <div class="flex items-start justify-between gap-4">
-              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
-                RadioVerse Streaming App
-              </h3>
-              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Mobile &bull; Flutter</span>
-            </div>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Aplicativo multiplataforma para streaming de áudio em tempo real com controle de reprodução em segundo plano, suporte a metadados dinâmicos e persistência com Firebase.
-            </p>
-          </a>
-          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Dart</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Firebase</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Audio Service</span>
-          </div>
-        </article>
-
-        <!-- Projeto 3 -->
-        <article class="py-6 first:pt-0 last:pb-0">
-          <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" class="group block">
-            <div class="flex items-start justify-between gap-4">
-              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
-                Cazaki Imóveis (App &amp; Portal)
-              </h3>
-              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Mobile &bull; Imobiliária</span>
-            </div>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Solução para busca, filtros inteligentes e catálogo interativo de imóveis. Desenvolvido com Flutter garantindo alta performance de renderização de listas e agendamento de visitas.
-            </p>
-          </a>
-          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Clean Architecture</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">REST API</span>
-          </div>
-        </article>
-
-        <!-- Projeto 4 -->
+        <!-- Projeto 5: Trade Marketing App -->
         <article class="py-6 first:pt-0 last:pb-0">
           <a href="https://github.com/andersonsantos6/trade_marketing_app" target="_blank" rel="noopener noreferrer" class="group block">
             <div class="flex items-start justify-between gap-4">
               <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
                 Trade Marketing App
               </h3>
-              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">B2B &bull; Offline-first</span>
+              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Flutter &bull; B2B</span>
             </div>
             <p class="mt-2 text-sm leading-relaxed text-muted">
-              Aplicativo empresarial para acompanhamento de promotores de vendas, auditoria de gôndolas e registro de dados de campo com suporte à operação offline.
+              Aplicativo móvel empresarial para promotores de vendas, auditoria de gôndolas e coleta de métricas com sincronização e funcionamento offline.
             </p>
           </a>
           <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
             <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">BLoC</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Sync Engine</span>
-          </div>
-        </article>
-
-        <!-- Projeto 5 -->
-        <article class="py-6 first:pt-0 last:pb-0">
-          <a href="https://github.com/andersonsantos6/nubank-clone" target="_blank" rel="noopener noreferrer" class="group block">
-            <div class="flex items-start justify-between gap-4">
-              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
-                Nubank Interface Clone
-              </h3>
-              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Fintech &bull; UI/UX</span>
-            </div>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Recriação fiel de interface financeira complexa em Flutter, demonstrando precisão visual, animações fluidas e design system de alta qualidade.
-            </p>
-          </a>
-          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Flutter</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Animations</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Design System</span>
-          </div>
-        </article>
-
-        <!-- Projeto 6 -->
-        <article class="py-6 first:pt-0 last:pb-0">
-          <a href="https://github.com/andersonsantos6/sales-system-python" target="_blank" rel="noopener noreferrer" class="group block">
-            <div class="flex items-start justify-between gap-4">
-              <h3 class="text-base font-medium leading-snug text-accent-2 transition-colors group-hover:text-accent sm:text-lg">
-                Sales Management System
-              </h3>
-              <span class="shrink-0 font-mono text-xs text-muted/70 pt-0.5">Python &bull; SQL</span>
-            </div>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Sistema para controle automatizado de vendas, fluxo de caixa, gestão de estoque e emissão de relatórios operacionais.
-            </p>
-          </a>
-          <div class="mt-3 flex flex-wrap gap-1.5 font-mono">
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Python</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">MySQL</span>
-            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Backend</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">State Management</span>
+            <span class="rounded-full bg-accent-2/5 px-2 py-0.5 text-xs text-muted">Offline-first</span>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- SEÇÃO: CONTATO / VAMOS CONVERSAR -->
-    <section id="contato" aria-label="Contato" class="border-t border-border py-8">
+    <!-- SEÇÃO: HABILIDADES (Skills do Currículo) -->
+    <section id="habilidades" aria-label="Habilidades" class="border-t border-border py-8">
       <h2 class="text-xl font-semibold tracking-tight text-accent-2">
-        Vamos Conversar
+        Habilidades Técnicas
       </h2>
 
-      <p class="mt-4 text-base leading-relaxed text-muted">
-        Estou sempre aberto a conversar sobre novos projetos de software, oportunidades técnicas, desenvolvimento de aplicativos móveis ou arquitetura de plataformas web.
+      <div class="mt-4">
+        <ul class="space-y-3.5">
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
+            <p class="text-sm leading-relaxed text-muted">
+              <span class="font-medium text-textColor">Linguagens &amp; Frameworks</span>: Flutter, Dart, Python, JavaScript, TypeScript, HTML5, CSS3.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
+            <p class="text-sm leading-relaxed text-muted">
+              <span class="font-medium text-textColor">Bancos de Dados &amp; Backend</span>: Firebase (Authentication, Realtime Database, Firestore), MySQL (SGBD), Prisma ORM, REST APIs.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2/50"></span>
+            <p class="text-sm leading-relaxed text-muted">
+              <span class="font-medium text-textColor">Arquitetura &amp; Padrões</span>: MVC, BLoC, Provider, setState, Clean Architecture, Git, Integração de Packages e Bibliotecas Nativas.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: FORMAÇÃO ACADÊMICA (Education do Currículo) -->
+    <section id="formacao" aria-label="Formação Acadêmica" class="border-t border-border py-8">
+      <h2 class="text-xl font-semibold tracking-tight text-accent-2">
+        Formação Acadêmica
+      </h2>
+
+      <div class="mt-6 divide-y divide-border/50">
+        
+        <!-- UNOPAR -->
+        <article class="py-5 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium leading-snug text-accent-2">
+                Bacharelado em Ciências Contábeis
+              </h3>
+              <p class="text-sm text-muted">UNOPAR &bull; Ensino Superior</p>
+            </div>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">Jul. 2021 — 2025</time>
+          </div>
+        </article>
+
+        <!-- SENAC -->
+        <article class="py-5 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium leading-snug text-accent-2">
+                Técnico em Programação de Sistemas
+              </h3>
+              <p class="text-sm text-muted">SENAC &bull; Formação Técnica</p>
+            </div>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">Nov. 2021 — Fev. 2022</time>
+          </div>
+        </article>
+
+        <!-- Colégio Berilo Vilas Boas -->
+        <article class="py-5 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium leading-snug text-accent-2">
+                Ensino Médio Completo
+              </h3>
+              <p class="text-sm text-muted">Colégio Estadual Berilo Vilas Boas</p>
+            </div>
+            <time class="shrink-0 font-mono text-xs text-muted/80 pt-1">Fev. 2018 — Nov. 2020</time>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO: CONTATO -->
+    <section id="contato" aria-label="Contato" class="border-t border-border py-8">
+      <h2 class="text-xl font-semibold tracking-tight text-accent-2">
+        Contato
+      </h2>
+
+      <p class="mt-3 text-base leading-relaxed text-muted">
+        Disponível para novos projetos de desenvolvimento móvel, oportunidades profissionais e colaborações técnicas.
       </p>
 
-      <div class="mt-6 flex flex-wrap gap-4 text-sm font-medium">
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" 
+      <div class="mt-6 flex flex-wrap gap-3.5 text-sm font-medium">
+        
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5574999495240" target="_blank" rel="noopener noreferrer" 
            class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2.5 text-textColor transition-colors hover:text-accent-2 border border-border/60">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          <span>Conectar no LinkedIn</span>
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>WhatsApp: (74) 99949-5240</span>
         </a>
 
-        <!-- Telegram -->
-        <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" 
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/in/anderson-santos6" target="_blank" rel="noopener noreferrer" 
            class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2.5 text-textColor transition-colors hover:text-accent-2 border border-border/60">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.941z"/></svg>
-          <span>Conversar no Telegram</span>
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          <span>linkedin.com/in/anderson-santos6</span>
         </a>
 
         <!-- Copiar E-mail -->
         <button type="button" id="copy-email-btn" 
            class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2.5 text-textColor transition-colors hover:text-accent-2 border border-border/60 cursor-pointer">
           <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-          <span id="copy-text">andersonrosantos6@gmail.com</span>
+          <span id="copy-text">andersonsantos.programer@gmail.com</span>
         </button>
+
       </div>
     </section>
 
@@ -588,14 +600,14 @@
       
       <!-- Links de Redes -->
       <div class="flex flex-wrap gap-5 text-sm text-muted">
-        <a href="https://www.linkedin.com/in/anderson-santos-364785231" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+        <a href="https://linkedin.com/in/anderson-santos6" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
           LinkedIn
         </a>
         <a href="https://github.com/andersonsantos6" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
           GitHub
         </a>
-        <a href="https://www.instagram.com/anderson.santos.dev/" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
-          Instagram
+        <a href="https://wa.me/5574999495240" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
+          WhatsApp
         </a>
         <a href="https://t.me/andersonsantos6" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-accent-2">
           Telegram
@@ -605,9 +617,9 @@
         </a>
       </div>
 
-      <!-- Copyright -->
+      <!-- Copyright e Localização -->
       <p class="text-xs text-muted">
-        &copy; 2026 Anderson Santos. Todos os direitos reservados.
+        &copy; 2026 Anderson Santos &bull; São José do Jacuípe, BA
       </p>
 
     </div>
@@ -615,7 +627,7 @@
 
   <!-- Scripts Interativos (Typewriter, Tema & Copiar E-mail) -->
   <script>
-    // 1. Efeito Typewriter Dinâmico
+    // 1. Efeito Typewriter
     (function initTypewriter() {
       const el = document.getElementById("typewriter");
       const text = "Anderson Santos";
@@ -671,7 +683,7 @@
       const text = document.getElementById('copy-text');
       if (btn && text) {
         btn.addEventListener('click', () => {
-          navigator.clipboard.writeText('andersonrosantos6@gmail.com').then(() => {
+          navigator.clipboard.writeText('andersonsantos.programer@gmail.com').then(() => {
             const original = text.textContent;
             text.textContent = 'E-mail copiado!';
             setTimeout(() => {
